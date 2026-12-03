@@ -1,0 +1,9 @@
+id     n power@min power@plan  powered  allowance
+H1    42       12%        68%  NO       
+H2    42        5%         5%  NO       
+H2b   24        3%        96%  yes      
+H3    27       99%        99%  yes      
+H5    12       -          -    yes      
+H5p   12       54%        96%  yes      
+H6    60       47%        96%  yes      
+

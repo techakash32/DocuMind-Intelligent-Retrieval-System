@@ -1,0 +1,44 @@
+{
+ "note": "offline stand-ins, --vision none; guards code regressions only",
+ "fingerprint": {
+  "file": "paraphrase_hard.jsonl",
+  "sha256": "52eb4d0f324b15e9678aa122ab5830afcdc187df2c315c67323501e4ffe308e8",
+  "n": 80,
+  "by_type": {
+   "ph_conflict": 10,
+   "ph_text": 50,
+   "ph_visual": 20
+  }
+ },
+ "overall": {
+  "hit": {
+   "mean": 0.6875
+  },
+  "complete": {
+   "mean": 0.5625
+  },
+  "doc_hit": {
+   "mean": 0.85
+  }
+ },
+ "by_type": {
+  "ph_conflict": {
+   "n": 10,
+   "hit": {
+    "mean": 1.0
+   }
+  },
+  "ph_text": {
+   "n": 50,
+   "hit": {
+    "mean": 0.5
+   }
+  },
+  "ph_visual": {
+   "n": 20,
+   "hit": {
+    "mean": 1.0
+   }
+  }
+ }
+}

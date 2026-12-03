@@ -1,0 +1,37 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      # CI uses offline stand-in models (no downloads, deterministic). It guards CODE regressions;
+      # model quality is tracked from real runs archived under results/.
+      - run: pip install numpy pillow httpx click pymupdf python-docx python-dotenv pytesseract fastapi uvicorn pydantic pytest
+      - run: python -m pytest -q
+      - run: python -m documind eval make-corpus --out data/synth
+      - run: python -m documind eval validate
+      - name: Retrieval regression gate (lexical benchmark)
+        run: |
+          python -m documind eval run --embedders stub --vision none --split-file none --out reports/ci_main
+          python scripts/check_regression.py baselines/offline_main.json reports/ci_main/analysis.json --max-drop 0.03 --benchmark data/synth/benchmark.jsonl
+      - name: Retrieval regression gate (paraphrase-hard benchmark)
+        run: |
+          python -m documind eval run --embedders stub --vision none --benchmark data/synth/paraphrase_hard.jsonl --split-file none --out reports/ci_hard
+          python scripts/check_regression.py baselines/offline_hard.json reports/ci_hard/analysis.json --max-drop 0.03 --benchmark data/synth/paraphrase_hard.jsonl
+      - name: Canary on stand-ins (guards the canary's own checks)
+        run: python -m documind canary --embedders stub --vision tesseract --llm extractive --out canary
+      - name: Retrieval regression gate (EXTENDED composition: the one the frozen split binds to)
+        run: |
+          python -m documind eval make-corpus --out data/synth_x --hard-systems 8 --hard-tables 20 --hard-forms 10 --hard-charts 10
+          python -m documind eval run --embedders stub --vision none --split-file none --corpus data/synth_x/corpus --benchmark data/synth_x/benchmark.jsonl --out reports/cix_main
+          python scripts/check_regression.py baselines/offline_extended_main.json reports/cix_main/analysis.json --max-drop 0.03 --benchmark data/synth_x/benchmark.jsonl
+          python -m documind eval run --embedders stub --vision none --split-file none --corpus data/synth_x/corpus --benchmark data/synth_x/paraphrase_hard.jsonl --out reports/cix_hard
+          python scripts/check_regression.py baselines/offline_extended_hard.json reports/cix_hard/analysis.json --max-drop 0.03 --benchmark data/synth_x/paraphrase_hard.jsonl
+      - name: Rehearse the pre-registration protocol on stand-ins (guards the integrity machinery)
+        run: python scripts/rehearse_protocol.py
+      - name: Pre-registration seal gate (no-op until you seal; then fails on a second test run, an edited split/prereg/sentence)
+        run: python scripts/check_seal.py

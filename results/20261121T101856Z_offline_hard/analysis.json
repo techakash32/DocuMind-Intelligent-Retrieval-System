@@ -1,0 +1,338 @@
+{
+ "overall": {
+  "n": 80,
+  "n_answerable": 80,
+  "hit": {
+   "mean": 0.6875,
+   "lo": 0.5793201821792608,
+   "hi": 0.7784974167215235,
+   "n": 80
+  },
+  "complete": {
+   "mean": 0.5625,
+   "lo": 0.4534093786865696,
+   "hi": 0.6658631542803586,
+   "n": 80
+  },
+  "doc_hit": {
+   "mean": 0.85,
+   "lo": 0.7558657249889396,
+   "hi": 0.9120604596258579,
+   "n": 80
+  },
+  "evidence_recall": {
+   "mean": 0.625,
+   "lo": 0.525,
+   "hi": 0.725,
+   "n": 80
+  },
+  "precision": {
+   "mean": 0.1375,
+   "lo": 0.11749999999999998,
+   "hi": 0.15749999999999997,
+   "n": 80
+  },
+  "mrr": {
+   "mean": 0.6114583333333333,
+   "lo": 0.5131041666666666,
+   "hi": 0.7116822916666666,
+   "n": 80
+  },
+  "ndcg": {
+   "mean": 0.5812051565237586,
+   "lo": 0.48744718787029356,
+   "hi": 0.6769826792837497,
+   "n": 80
+  },
+  "false_abstain_rate": {
+   "mean": 0.9375,
+   "lo": 0.8618967084664824,
+   "hi": 0.9730110223020145,
+   "n": 80
+  },
+  "failures": {
+   "R1_missed_evidence": 14,
+   "R5_ranked_below_cutoff": 11,
+   "A2_over_abstention": 30,
+   "V1_vision_extraction_miss": 15,
+   "R3_partial_retrieval": 10
+  },
+  "success_rate": 0.0
+ },
+ "by_type": {
+  "ph_conflict": {
+   "n": 10,
+   "n_answerable": 10,
+   "hit": {
+    "mean": 1.0,
+    "lo": 0.7224598312333834,
+    "hi": 1.0,
+    "n": 10
+   },
+   "complete": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.2775401687666166,
+    "n": 10
+   },
+   "doc_hit": {
+    "mean": 1.0,
+    "lo": 0.7224598312333834,
+    "hi": 1.0,
+    "n": 10
+   },
+   "evidence_recall": {
+    "mean": 0.5,
+    "lo": 0.5,
+    "hi": 0.5,
+    "n": 10
+   },
+   "precision": {
+    "mean": 0.2,
+    "lo": 0.2,
+    "hi": 0.2,
+    "n": 10
+   },
+   "mrr": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 10
+   },
+   "ndcg": {
+    "mean": 0.6131471927654584,
+    "lo": 0.6131471927654584,
+    "hi": 0.6131471927654584,
+    "n": 10
+   },
+   "false_abstain_rate": {
+    "mean": 1.0,
+    "lo": 0.7224598312333834,
+    "hi": 1.0,
+    "n": 10
+   },
+   "failures": {
+    "R3_partial_retrieval": 10
+   },
+   "success_rate": 0.0
+  },
+  "ph_text": {
+   "n": 50,
+   "n_answerable": 50,
+   "hit": {
+    "mean": 0.5,
+    "lo": 0.36644286412332855,
+    "hi": 0.6335571358766714,
+    "n": 50
+   },
+   "complete": {
+    "mean": 0.5,
+    "lo": 0.36644286412332855,
+    "hi": 0.6335571358766714,
+    "n": 50
+   },
+   "doc_hit": {
+    "mean": 0.76,
+    "lo": 0.6258705062480763,
+    "hi": 0.8570274759812779,
+    "n": 50
+   },
+   "evidence_recall": {
+    "mean": 0.5,
+    "lo": 0.36,
+    "hi": 0.64,
+    "n": 50
+   },
+   "precision": {
+    "mean": 0.1,
+    "lo": 0.07200000000000001,
+    "hi": 0.128,
+    "n": 50
+   },
+   "mrr": {
+    "mean": 0.3783333333333333,
+    "lo": 0.2609916666666667,
+    "hi": 0.5053416666666666,
+    "n": 50
+   },
+   "ndcg": {
+    "mean": 0.407298811884922,
+    "lo": 0.2886615751089851,
+    "hi": 0.5341685550427113,
+    "n": 50
+   },
+   "false_abstain_rate": {
+    "mean": 1.0,
+    "lo": 0.9286499658256813,
+    "hi": 1.0,
+    "n": 50
+   },
+   "failures": {
+    "R1_missed_evidence": 14,
+    "R5_ranked_below_cutoff": 11,
+    "A2_over_abstention": 25
+   },
+   "success_rate": 0.0
+  },
+  "ph_visual": {
+   "n": 20,
+   "n_answerable": 20,
+   "hit": {
+    "mean": 1.0,
+    "lo": 0.8388698745050667,
+    "hi": 1.0,
+    "n": 20
+   },
+   "complete": {
+    "mean": 1.0,
+    "lo": 0.8388698745050667,
+    "hi": 1.0,
+    "n": 20
+   },
+   "doc_hit": {
+    "mean": 1.0,
+    "lo": 0.8388698745050667,
+    "hi": 1.0,
+    "n": 20
+   },
+   "evidence_recall": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 20
+   },
+   "precision": {
+    "mean": 0.20000000000000004,
+    "lo": 0.20000000000000004,
+    "hi": 0.20000000000000004,
+    "n": 20
+   },
+   "mrr": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 20
+   },
+   "ndcg": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 20
+   },
+   "false_abstain_rate": {
+    "mean": 0.75,
+    "lo": 0.5312949900419365,
+    "hi": 0.888139947210597,
+    "n": 20
+   },
+   "failures": {
+    "V1_vision_extraction_miss": 15,
+    "A2_over_abstention": 5
+   },
+   "success_rate": 0.0
+  }
+ },
+ "taxonomy": {
+  "R1_missed_evidence": 14,
+  "R5_ranked_below_cutoff": 11,
+  "A2_over_abstention": 30,
+  "V1_vision_extraction_miss": 15,
+  "R3_partial_retrieval": 10
+ },
+ "taxonomy_by_type": {
+  "ph_conflict": {
+   "R3_partial_retrieval": 10
+  },
+  "ph_text": {
+   "R1_missed_evidence": 14,
+   "R5_ranked_below_cutoff": 11,
+   "A2_over_abstention": 25
+  },
+  "ph_visual": {
+   "V1_vision_extraction_miss": 15,
+   "A2_over_abstention": 5
+  }
+ },
+ "stage_counts": {
+  "retrieval": 35,
+  "guardrail": 30,
+  "vision": 15
+ },
+ "unguarded_wrong": 0,
+ "safe_failures": 45,
+ "channels": {
+  "ph_text": {
+   "n": 50,
+   "fused": 0.5,
+   "alone": {
+    "bm25": 0.48,
+    "clip": 0.0,
+    "dense": 0.36
+   },
+   "unique": {
+    "bm25": 0.16,
+    "clip": 0.0,
+    "dense": 0.04
+   },
+   "oracle_union": 0.52
+  },
+  "ALL": {
+   "n": 80,
+   "fused": 0.6875,
+   "alone": {
+    "bm25": 0.675,
+    "clip": 0.225,
+    "dense": 0.6
+   },
+   "unique": {
+    "bm25": 0.1,
+    "clip": 0.0,
+    "dense": 0.025
+   },
+   "oracle_union": 0.7
+  },
+  "ph_visual": {
+   "n": 20,
+   "fused": 1.0,
+   "alone": {
+    "bm25": 1.0,
+    "clip": 0.9,
+    "dense": 1.0
+   },
+   "unique": {
+    "bm25": 0.0,
+    "clip": 0.0,
+    "dense": 0.0
+   },
+   "oracle_union": 1.0
+  },
+  "ph_conflict": {
+   "n": 10,
+   "fused": 1.0,
+   "alone": {
+    "bm25": 1.0,
+    "clip": 0.0,
+    "dense": 1.0
+   },
+   "unique": {
+    "bm25": 0.0,
+    "clip": 0.0,
+    "dense": 0.0
+   },
+   "oracle_union": 1.0
+  }
+ },
+ "full": false,
+ "split": "all",
+ "conflict": {
+  "n": 10,
+  "image_ranked_above_text": 10,
+  "text_ranked_above_image": 0,
+  "only_one_retrieved": 0,
+  "answer_followed_image": 0,
+  "answer_followed_text": 0,
+  "answer_mixed": 0,
+  "answer_neither": 0,
+  "abstained": 10
+ }
+}

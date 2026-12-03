@@ -1,0 +1,23 @@
+# Elasticsearch was removed: the index is in-process (numpy + BM25), persisted to ./data/index.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: documind-ollama
+    ports: ["11434:11434"]
+    volumes: [ollama_data:/root/.ollama]
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    container_name: documind-api
+    env_file: [../.env]
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - INDEX_DIR=/data/index
+    ports: ["8000:8000"]
+    volumes: ["../data:/data"]
+    depends_on: [ollama]
+
+volumes:
+  ollama_data:

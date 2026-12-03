@@ -1,0 +1,224 @@
+{
+ "confusion": {
+  "words": {
+   "chart": {
+    "by_type": {
+     "ph_visual": 6
+    },
+    "fires_on_image_queries": 6,
+    "fires_on_text_queries": 0
+   },
+   "graph": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "plot": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "bar": {
+    "by_type": {
+     "ph_visual": 6
+    },
+    "fires_on_image_queries": 6,
+    "fires_on_text_queries": 0
+   },
+   "bars": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "screenshot": {
+    "by_type": {
+     "visual_screenshot": 12
+    },
+    "fires_on_image_queries": 12,
+    "fires_on_text_queries": 0
+   },
+   "screen": {
+    "by_type": {
+     "unanswerable": 1
+    },
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 1
+   },
+   "figure": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "image": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "picture": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "photo": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "diagram": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "stamp": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "stamped": {
+    "by_type": {
+     "ph_visual": 7
+    },
+    "fires_on_image_queries": 7,
+    "fires_on_text_queries": 0
+   },
+   "signature": {
+    "by_type": {
+     "ph_visual": 7
+    },
+    "fires_on_image_queries": 7,
+    "fires_on_text_queries": 0
+   },
+   "signed": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "handwriting": {
+    "by_type": {
+     "ph_visual": 7
+    },
+    "fires_on_image_queries": 7,
+    "fires_on_text_queries": 0
+   },
+   "handwritten": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "ticked": {
+    "by_type": {
+     "ph_visual": 4
+    },
+    "fires_on_image_queries": 4,
+    "fires_on_text_queries": 0
+   },
+   "checkbox": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "logo": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "icon": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   },
+   "drawn": {
+    "by_type": {},
+    "fires_on_image_queries": 0,
+    "fires_on_text_queries": 0
+   }
+  },
+  "never_fire": [
+   "bars",
+   "checkbox",
+   "diagram",
+   "drawn",
+   "figure",
+   "graph",
+   "handwritten",
+   "icon",
+   "image",
+   "logo",
+   "photo",
+   "picture",
+   "plot",
+   "signed",
+   "stamp"
+  ],
+  "false_positive_words": [
+   "screen"
+  ],
+  "image_types": {
+   "ph_conflict": {
+    "n": 6,
+    "routed": 0,
+    "recall": 0.0,
+    "diagnosis": "no lexicon word occurs in any of these queries (any-match classifier: cannot rank or override); wording never names a visual"
+   },
+   "ph_visual": {
+    "n": 24,
+    "routed": 24,
+    "recall": 1.0,
+    "diagnosis": "fires on all of them"
+   },
+   "visual_chart": {
+    "n": 15,
+    "routed": 0,
+    "recall": 0.0,
+    "diagnosis": "no lexicon word occurs in any of these queries (any-match classifier: cannot rank or override); wording never names a visual"
+   },
+   "visual_screenshot": {
+    "n": 12,
+    "routed": 12,
+    "recall": 1.0,
+    "diagnosis": "fires on all of them"
+   }
+  }
+ },
+ "candidates": {
+  "original": {
+   "size": 23,
+   "precision": 0.972972972972973,
+   "recall": 0.631578947368421,
+   "f1": 0.7659574468085106,
+   "recall_by_type": {
+    "ph_conflict": 0.0,
+    "ph_visual": 1.0,
+    "visual_chart": 0.0,
+    "visual_screenshot": 1.0
+   },
+   "false_positives": 1
+  },
+  "plan_augmentation": {
+   "size": 29,
+   "precision": 0.972972972972973,
+   "recall": 0.631578947368421,
+   "f1": 0.7659574468085106,
+   "recall_by_type": {
+    "ph_conflict": 0.0,
+    "ph_visual": 1.0,
+    "visual_chart": 0.0,
+    "visual_screenshot": 1.0
+   },
+   "false_positives": 1
+  },
+  "caption_derived (diagnostic)": {
+   "size": 27,
+   "precision": 0.9767441860465116,
+   "recall": 0.7368421052631579,
+   "f1": 0.8399999999999999,
+   "recall_by_type": {
+    "ph_conflict": 1.0,
+    "ph_visual": 1.0,
+    "visual_chart": 0.0,
+    "visual_screenshot": 1.0
+   },
+   "false_positives": 1
+  }
+ }
+}

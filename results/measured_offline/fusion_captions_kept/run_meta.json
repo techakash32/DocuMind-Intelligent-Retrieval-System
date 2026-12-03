@@ -1,0 +1,11 @@
+{
+ "model_revisions": {},
+ "text_embedder": "hash-512",
+ "clip_embedder": "stub-clip-512",
+ "vision": "tesseract",
+ "strategy": "layout",
+ "k": 5,
+ "llm": "retrieval-only",
+ "stub_models": true,
+ "no_alt": false
+}

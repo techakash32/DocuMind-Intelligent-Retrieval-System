@@ -1,0 +1,83 @@
+{
+ "note": "offline stand-ins, --vision none; guards code regressions only",
+ "fingerprint": {
+  "file": "benchmark.jsonl",
+  "sha256": "1312856de6c00fa1957190c49065e2017120f4fcce627720f58444773b33ad47",
+  "n": 200,
+  "by_type": {
+   "adversarial_version": 15,
+   "ambiguous": 15,
+   "exact_id": 20,
+   "factoid_text": 40,
+   "multi_doc": 25,
+   "table_lookup": 20,
+   "unanswerable": 20,
+   "visual_chart": 25,
+   "visual_screenshot": 20
+  }
+ },
+ "overall": {
+  "hit": {
+   "mean": 0.9833333333333333
+  },
+  "complete": {
+   "mean": 0.9666666666666667
+  },
+  "doc_hit": {
+   "mean": 0.9944444444444445
+  }
+ },
+ "by_type": {
+  "adversarial_version": {
+   "n": 15,
+   "hit": {
+    "mean": 0.8666666666666667
+   }
+  },
+  "ambiguous": {
+   "n": 15,
+   "hit": {
+    "mean": 1.0
+   }
+  },
+  "exact_id": {
+   "n": 20,
+   "hit": {
+    "mean": 1.0
+   }
+  },
+  "factoid_text": {
+   "n": 40,
+   "hit": {
+    "mean": 0.975
+   }
+  },
+  "multi_doc": {
+   "n": 25,
+   "hit": {
+    "mean": 1.0
+   }
+  },
+  "table_lookup": {
+   "n": 20,
+   "hit": {
+    "mean": 1.0
+   }
+  },
+  "unanswerable": {
+   "n": 20
+  },
+  "visual_chart": {
+   "n": 25,
+   "hit": {
+    "mean": 1.0
+   }
+  },
+  "visual_screenshot": {
+   "n": 20,
+   "hit": {
+    "mean": 1.0
+   }
+  }
+ }
+}
