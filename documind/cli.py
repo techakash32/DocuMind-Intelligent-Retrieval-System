@@ -8,6 +8,9 @@ import click
 
 from documind.config import get_settings
 
+# Hugging Face repo that open_clip downloads for ViT-B-32 / laion2b_s34b_b79k (the `--embedders real` CLIP).
+OPEN_CLIP_HF_REPO = "laion/CLIP-ViT-B-32-laion2B-s34B-b79K"
+
 
 def _vision_backend(kind: str, s):
     from documind.ingest.vision import NullVision, OllamaVision, TesseractVision
@@ -187,7 +190,9 @@ def lock_models_cmd(out):
     if not (cs["passed"] and cs["real"]):
         raise SystemExit("REFUSING: lock-models runs AFTER a passing REAL canary (and before `bench seal`). Run `documind canary --embedders real ...` first; the models must also be in your local cache.")
     s = get_settings()
-    names = [s.embedding_model, s.clip_model] + ([_OVR["text_model"]] if _OVR.get("text_model") else [])
+    # Lock the models a REAL run actually loads: `--embedders real` uses open_clip (LAION weights), not s.clip_model
+    # (sentence-transformers' clip-ViT-B-32), which a real run never downloads.
+    names = [s.embedding_model, OPEN_CLIP_HF_REPO] + ([_OVR["text_model"]] if _OVR.get("text_model") else [])
     try:
         lock = lock_models(names, out)
     except Exception as e:  # noqa: BLE001
