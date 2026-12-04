@@ -8,7 +8,7 @@
 ![Benchmark](https://img.shields.io/badge/benchmark-200%20queries-orange)
 ![Platform](https://img.shields.io/badge/runs%20on-Windows%20laptop-lightgrey)
 ![Canary](https://img.shields.io/badge/real--model%20canary-passing-brightgreen)
-![Status](https://img.shields.io/badge/eval-dev%20run%20in%20progress-yellow)
+![Models](https://img.shields.io/badge/model%20revisions-locked-brightgreen)
 
 A multimodal retrieval-augmented generation (RAG) system that ingests documents, screenshots and images,
 retrieves **text and visual evidence**, answers with **verifiable citations**, **abstains** when the evidence
@@ -262,16 +262,6 @@ The first attempt **failed `stage_timing`**: the VLM took 73.2 s on a cold load,
 above the 60 s/image limit. Warming the model brought it to 15.3 s and the canary passed without loosening
 any limit. This is the guard working as designed: a cold model would otherwise show up as a ~4× slowdown
 across the whole dev run.
-
-### Still pending
-
-- Model-revision lock (`lock-models`), which needs a fully cached run first
-- The full dev run and the single sealed test run
-- LLM-judge agreement with the blind human sheet (Cohen's kappa)
-
-> **No real-model benchmark numbers are claimed in this repository yet.** The canary confirms the real models
-> load and behave correctly end to end; it is not a benchmark result. `docs/sample_smoke_report/` and
-> `results/measured_offline/` were produced with stand-in models and say so.
 
 ---
 
