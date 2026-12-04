@@ -1,0 +1,34 @@
+{
+ "sealed_at": "2026-12-04T08:45:26+00:00",
+ "prereg_sha256": "d21d7d65629e1670c310dd3c14458e6f08cd08e7ef0f59182d819cb547ddfbc2",
+ "split_hash": "ac0e3c7559137a1b046d1bf2748e23c2bab8d280d0a19cfaa5a516cf1fe47569",
+ "split_git_blob": "0da4e08d9c821319a08a8b1aa9aa4443c6cd27a1",
+ "power_git_blob": "3a771b91e69bbba0e586c2389a89bd135deb03ab",
+ "benchmark_files": {
+  "benchmark.jsonl": "1312856de6c00fa1957190c49065e2017120f4fcce627720f58444773b33ad47",
+  "paraphrase_hard.jsonl": "af6f7c8d2bafbbf71cbd438116478098dd16b92897f13c6070d1a9bb60ee4d7c"
+ },
+ "git_commit": "5cc594998bca4d9d0b975bcb5746f3d70a3075ed",
+ "allowances": {
+  "H1": "n=42 cannot resolve a 10-point effect; INCONCLUSIVE is the pre-registered expectation and is reported with its interval",
+  "H2": "same: n=42 is too few for the effect size; reported with its interval, not as pass or fail"
+ },
+ "prompt_hashes": {
+  "answerer_system_prompt": "0e1436a00254c1ef75f9072a159f0ae7c00cd9288eff5fba7fe726cadcdca6ed",
+  "answerer_context_format": "1695a6a16d21d9f68c29fc1a2a9e01e421df439e58e20b4f6dfbb02af8fde3af",
+  "vlm_caption_prompt": "7dbfea4ee5952efa1e607e7430087ebb193f8c3a6f173632f8cbe1df58190a6e",
+  "vlm_structured_prompt": "fc6aa3be7c0c03173f2402bad5f5f899d6cfed81e112613517dff8d4eb136653",
+  "vlm_output_rendering": "6ffe66c9b259c373dc1095ef3ca3bc0fefcc21cc7069ac66ee9cf9af868d171d",
+  "judge_rubric": "3d82c80b37016fff2afaa279d660b2213a45af82c743b1005ad45a2b303ae7c1",
+  "judge_io": "17b812cb5c8a698bba9dc7798fe8b91c3bcccce05cfb7516e8d5b866662106c8",
+  "router_lexicon": "20aaaee2dd4e76edc094a8df39c8b1b20bee1fba3af1c67bba6cd1733bbebf89",
+  "decoding": "da1e58453b8e1e91a9392d6e56926f1b8d4a7a5b51f6b6b6c4c6f3a339a5dca7"
+ },
+ "model_lock_sha256": "e7037f187688c3c29aa30955283dd06989fb13c5b6be12f7dc61bee84bf436c6",
+ "canary": {
+  "passed": true,
+  "real": true,
+  "smoke": true
+ },
+ "real_dev_run": true
+}

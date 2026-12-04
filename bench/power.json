@@ -98,6 +98,9 @@
    "powered": true
   }
  ],
- "allowances": {},
+ "allowances": {
+  "H1": "n=42 cannot resolve a 10-point effect; INCONCLUSIVE is the pre-registered expectation and is reported with its interval",
+  "H2": "same: n=42 is too few for the effect size; reported with its interval, not as pass or fail"
+ },
  "planning": {}
 }
