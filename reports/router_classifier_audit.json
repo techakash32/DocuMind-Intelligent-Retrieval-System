@@ -1,0 +1,167 @@
+{
+ "n": 192,
+ "precision": 0.972972972972973,
+ "recall": 0.631578947368421,
+ "f1": 0.7659574468085106,
+ "tp": 36,
+ "fp": 1,
+ "fn": 21,
+ "tn": 134,
+ "by_type": {
+  "adversarial_version": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 9,
+   "recall": null,
+   "image_queries": 0
+  },
+  "ambiguous": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 9,
+   "recall": null,
+   "image_queries": 0
+  },
+  "exact_id": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 12,
+   "recall": null,
+   "image_queries": 0
+  },
+  "factoid_text": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 24,
+   "recall": null,
+   "image_queries": 0
+  },
+  "multi_doc": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 15,
+   "recall": null,
+   "image_queries": 0
+  },
+  "ph_conflict": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 6,
+   "tn": 0,
+   "recall": 0.0,
+   "image_queries": 6
+  },
+  "ph_text": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 42,
+   "recall": null,
+   "image_queries": 0
+  },
+  "ph_visual": {
+   "tp": 24,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "recall": 1.0,
+   "image_queries": 24
+  },
+  "table_lookup": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 12,
+   "recall": null,
+   "image_queries": 0
+  },
+  "unanswerable": {
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 11,
+   "recall": null,
+   "image_queries": 0
+  },
+  "visual_chart": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 15,
+   "tn": 0,
+   "recall": 0.0,
+   "image_queries": 15
+  },
+  "visual_screenshot": {
+   "tp": 12,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "recall": 1.0,
+   "image_queries": 12
+  }
+ },
+ "by_group": {
+  "conflict": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 6,
+   "tn": 0,
+   "recall": 0.0,
+   "image_queries": 6
+  },
+  "lexical": {
+   "tp": 12,
+   "fp": 1,
+   "fn": 15,
+   "tn": 92,
+   "recall": 0.4444444444444444,
+   "image_queries": 27
+  },
+  "paraphrase_hard": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 42,
+   "recall": null,
+   "image_queries": 0
+  },
+  "visual_only": {
+   "tp": 24,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "recall": 1.0,
+   "image_queries": 24
+  }
+ },
+ "floor": {
+  "group": "visual_only",
+  "ok": true,
+  "recall": 1.0,
+  "n": 24,
+  "floor": 0.5,
+  "reason": ""
+ },
+ "scope": {
+  "conflict": {
+   "recall": 0.0,
+   "n": 6,
+   "in_scope": false
+  },
+  "lexical": {
+   "recall": 0.4444444444444444,
+   "n": 27,
+   "in_scope": false
+  },
+  "visual_only": {
+   "recall": 1.0,
+   "n": 24,
+   "in_scope": true
+  }
+ }
+}

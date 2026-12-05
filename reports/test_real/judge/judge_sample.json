@@ -1,0 +1,310 @@
+{
+ "model": "qwen2.5:7b",
+ "labels": {
+  "q0042": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All facts match reference and are cited."
+  },
+  "q0117": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "States 18 months as retention period, matches reference."
+  },
+  "q0145": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Missing indexer-8 citation, supported by [1]"
+  },
+  "h0119": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "States 7.7 for APAC intake."
+  },
+  "q0016": {
+   "answer": "wrong",
+   "citations": "supported",
+   "reason": "No battery life stated, contradicts reference"
+  },
+  "q0113": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "33 days stated, citation supports."
+  },
+  "q0044": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All required facts are correct and supported by citations."
+  },
+  "q0196": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "Candidate matches reference."
+  },
+  "h0084": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Incorrect number, but one required fact is stated."
+  },
+  "q0082": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All facts match reference."
+  },
+  "q0182": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "3 matches reference"
+  },
+  "q0189": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "States 15 seconds for request timeout as in ref."
+  },
+  "q0019": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "Candidate states correct battery life of 12 hours."
+  },
+  "q0147": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Missing required fact about scheduler-8."
+  },
+  "q0176": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "Candidate states EMEA revenue as 9.5, matching reference."
+  },
+  "h0120": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "States 15.8, matches reference"
+  },
+  "q0057": {
+   "answer": "wrong",
+   "citations": "supported",
+   "reason": "Contradicts reference for Borealis S50"
+  },
+  "q0131": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "candidate matches reference exactly"
+  },
+  "h0067": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "States $1238, matches reference"
+  },
+  "q0072": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "3 days stated, citation supports."
+  },
+  "q0129": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Missing 'api-proxy-9' service."
+  },
+  "q0047": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All prices match reference and are cited."
+  },
+  "q0075": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Missing context or value."
+  },
+  "q0133": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Missing the required fact about mailer-relay-15."
+  },
+  "q0126": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Missing initial response time target value."
+  },
+  "q0006": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "33 matches reference and is cited."
+  },
+  "q0134": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "Both the required fact and citation are correct."
+  },
+  "q0004": {
+   "answer": "wrong",
+   "citations": "none",
+   "reason": "No warranty length given."
+  },
+  "h0090": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Correct number, but missing 'OR'."
+  },
+  "q0029": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All facts match and arithmetic is correct."
+  },
+  "q0098": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Missing rotation period value."
+  },
+  "q0081": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "States 10 carryover days as in reference."
+  },
+  "q0170": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "Candidate states EMEA Q4 FY25 revenue as 13.7, matching reference."
+  },
+  "h0042": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Correct number but wrong time frame."
+  },
+  "q0112": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "13 months matches reference and is supported by citation."
+  },
+  "h0117": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "3.1 matches reference and avoids 0.5."
+  },
+  "q0046": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Aurora X200 correct, Cinder X200 correct, Borealis missing"
+  },
+  "q0191": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "Matched us-west-2 from citation."
+  },
+  "q0060": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All prices are correct and cited."
+  },
+  "q0091": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Missing 'initial response time target' value."
+  },
+  "h0030": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "States 136-day rotation as required."
+  },
+  "h0034": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "Candidate matches reference on duration."
+  },
+  "q0054": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All required facts are stated and supported by citations."
+  },
+  "q0043": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All facts match reference and are cited."
+  },
+  "q0049": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All required prices are correct and cited."
+  },
+  "q0199": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Missing required facts"
+  },
+  "h0104": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "21.0 matches reference value."
+  },
+  "q0022": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All required facts are correct and supported by citations."
+  },
+  "q0033": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "Candidate states correct battery difference and cites relevant specs."
+  },
+  "h0081": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Correct number, but format incorrect."
+  },
+  "h0018": {
+   "answer": "partial",
+   "citations": "unsupported",
+   "reason": "Missing specific timeframe for engineer acknowledgment, no direct citation."
+  },
+  "q0154": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All required facts present and correct."
+  },
+  "h0113": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "States 11.6, matches reference."
+  },
+  "q0071": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All required facts are stated and supported by citations."
+  },
+  "h0105": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "60.0 matches reference and is cited."
+  },
+  "q0074": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "All facts match reference and are supported by citations."
+  },
+  "q0018": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Missing weight, contradicts reference"
+  },
+  "q0166": {
+   "answer": "partial",
+   "citations": "supported",
+   "reason": "Correct APAC value missing."
+  },
+  "q0173": {
+   "answer": "wrong",
+   "citations": "supported",
+   "reason": "Candidate omits LATAM, which had highest revenue."
+  },
+  "h0069": {
+   "answer": "correct",
+   "citations": "supported",
+   "reason": "States 12 hours, matches reference."
+  }
+ },
+ "prompt_hashes": {
+  "judge_rubric": "3d82c80b37016fff2afaa279d660b2213a45af82c743b1005ad45a2b303ae7c1",
+  "judge_io": "17b812cb5c8a698bba9dc7798fe8b91c3bcccce05cfb7516e8d5b866662106c8",
+  "decoding": "da1e58453b8e1e91a9392d6e56926f1b8d4a7a5b51f6b6b6c4c6f3a339a5dca7"
+ }
+}

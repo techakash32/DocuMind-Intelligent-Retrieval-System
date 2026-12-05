@@ -1,0 +1,451 @@
+{
+ "overall": {
+  "n": 20,
+  "n_answerable": 20,
+  "hit": {
+   "mean": 0.55,
+   "lo": 0.3420820083075997,
+   "hi": 0.7418049791429071,
+   "n": 20
+  },
+  "complete": {
+   "mean": 0.55,
+   "lo": 0.3420820083075997,
+   "hi": 0.7418049791429071,
+   "n": 20
+  },
+  "doc_hit": {
+   "mean": 0.55,
+   "lo": 0.3420820083075997,
+   "hi": 0.7418049791429071,
+   "n": 20
+  },
+  "evidence_recall": {
+   "mean": 0.55,
+   "lo": 0.34875000000000006,
+   "hi": 0.75,
+   "n": 20
+  },
+  "precision": {
+   "mean": 0.15,
+   "lo": 0.08,
+   "hi": 0.22000000000000003,
+   "n": 20
+  },
+  "mrr": {
+   "mean": 0.51,
+   "lo": 0.29950000000000004,
+   "hi": 0.71,
+   "n": 20
+  },
+  "ndcg": {
+   "mean": 0.5113147192765458,
+   "lo": 0.29197207891481874,
+   "hi": 0.7113147192765459,
+   "n": 20
+  },
+  "answer_accuracy": {
+   "mean": 0.2,
+   "lo": 0.0806563532712,
+   "hi": 0.41602172202575993,
+   "n": 20
+  },
+  "citation_correct": {
+   "mean": 1.0,
+   "lo": 0.6456611570247934,
+   "hi": 1.0,
+   "n": 7
+  },
+  "citation_precision": {
+   "mean": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n": 7
+  },
+  "false_abstain_rate": {
+   "mean": 0.65,
+   "lo": 0.43285051021946463,
+   "hi": 0.8188104521320554,
+   "n": 20
+  },
+  "failures": {
+   "R5_ranked_below_cutoff": 9,
+   "A2_over_abstention": 4,
+   "ok": 4,
+   "G2_wrong_answer": 3
+  },
+  "success_rate": 0.2
+ },
+ "by_type": {
+  "multi_doc": {
+   "n": 8,
+   "n_answerable": 8,
+   "hit": {
+    "mean": 0.5,
+    "lo": 0.21521252682444186,
+    "hi": 0.7847874731755582,
+    "n": 8
+   },
+   "complete": {
+    "mean": 0.5,
+    "lo": 0.21521252682444186,
+    "hi": 0.7847874731755582,
+    "n": 8
+   },
+   "doc_hit": {
+    "mean": 0.5,
+    "lo": 0.21521252682444186,
+    "hi": 0.7847874731755582,
+    "n": 8
+   },
+   "evidence_recall": {
+    "mean": 0.5,
+    "lo": 0.125,
+    "hi": 0.875,
+    "n": 8
+   },
+   "precision": {
+    "mean": 0.2,
+    "lo": 0.05,
+    "hi": 0.35000000000000003,
+    "n": 8
+   },
+   "mrr": {
+    "mean": 0.5,
+    "lo": 0.125,
+    "hi": 0.875,
+    "n": 8
+   },
+   "ndcg": {
+    "mean": 0.4799301972870469,
+    "lo": 0.125,
+    "hi": 0.8348603945740938,
+    "n": 8
+   },
+   "answer_accuracy": {
+    "mean": 0.25,
+    "lo": 0.07147768885802763,
+    "hi": 0.5907301208974108,
+    "n": 8
+   },
+   "citation_correct": {
+    "mean": 1.0,
+    "lo": 0.34237195288961925,
+    "hi": 1.0,
+    "n": 2
+   },
+   "citation_precision": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 2
+   },
+   "false_abstain_rate": {
+    "mean": 0.75,
+    "lo": 0.40926987910258916,
+    "hi": 0.9285223111419724,
+    "n": 8
+   },
+   "failures": {
+    "R5_ranked_below_cutoff": 4,
+    "A2_over_abstention": 2,
+    "ok": 2
+   },
+   "success_rate": 0.25
+  },
+  "table_lookup": {
+   "n": 12,
+   "n_answerable": 12,
+   "hit": {
+    "mean": 0.5833333333333334,
+    "lo": 0.3195073356553728,
+    "hi": 0.8067425380947535,
+    "n": 12
+   },
+   "complete": {
+    "mean": 0.5833333333333334,
+    "lo": 0.3195073356553728,
+    "hi": 0.8067425380947535,
+    "n": 12
+   },
+   "doc_hit": {
+    "mean": 0.5833333333333334,
+    "lo": 0.3195073356553728,
+    "hi": 0.8067425380947535,
+    "n": 12
+   },
+   "evidence_recall": {
+    "mean": 0.5833333333333334,
+    "lo": 0.3333333333333333,
+    "hi": 0.8333333333333334,
+    "n": 12
+   },
+   "precision": {
+    "mean": 0.11666666666666665,
+    "lo": 0.06666666666666667,
+    "hi": 0.16666666666666666,
+    "n": 12
+   },
+   "mrr": {
+    "mean": 0.5166666666666667,
+    "lo": 0.25,
+    "hi": 0.8333333333333334,
+    "n": 12
+   },
+   "ndcg": {
+    "mean": 0.5322377339362118,
+    "lo": 0.2822377339362118,
+    "hi": 0.8333333333333334,
+    "n": 12
+   },
+   "answer_accuracy": {
+    "mean": 0.16666666666666666,
+    "lo": 0.04696414761482223,
+    "hi": 0.44803635738467273,
+    "n": 12
+   },
+   "citation_correct": {
+    "mean": 1.0,
+    "lo": 0.5655085052479191,
+    "hi": 1.0,
+    "n": 5
+   },
+   "citation_precision": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 5
+   },
+   "false_abstain_rate": {
+    "mean": 0.5833333333333334,
+    "lo": 0.3195073356553728,
+    "hi": 0.8067425380947535,
+    "n": 12
+   },
+   "failures": {
+    "R5_ranked_below_cutoff": 5,
+    "A2_over_abstention": 2,
+    "ok": 2,
+    "G2_wrong_answer": 3
+   },
+   "success_rate": 0.16666666666666666
+  }
+ },
+ "taxonomy": {
+  "R5_ranked_below_cutoff": 9,
+  "A2_over_abstention": 4,
+  "ok": 4,
+  "G2_wrong_answer": 3
+ },
+ "taxonomy_by_type": {
+  "multi_doc": {
+   "R5_ranked_below_cutoff": 4,
+   "A2_over_abstention": 2,
+   "ok": 2
+  },
+  "table_lookup": {
+   "R5_ranked_below_cutoff": 5,
+   "A2_over_abstention": 2,
+   "ok": 2,
+   "G2_wrong_answer": 3
+  }
+ },
+ "stage_counts": {
+  "retrieval": 9,
+  "guardrail": 4,
+  "generation": 3
+ },
+ "unguarded_wrong": 0,
+ "safe_failures": 9,
+ "channels": {
+  "table_lookup": {
+   "n": 12,
+   "fused": 0.5833333333333334,
+   "alone": {
+    "bm25": 1.0,
+    "clip": 0.0,
+    "dense": 1.0
+   },
+   "unique": {
+    "bm25": 0.0,
+    "clip": 0.0,
+    "dense": 0.0
+   },
+   "oracle_union": 1.0
+  },
+  "ALL": {
+   "n": 20,
+   "fused": 0.55,
+   "alone": {
+    "bm25": 1.0,
+    "clip": 0.0,
+    "dense": 1.0
+   },
+   "unique": {
+    "bm25": 0.0,
+    "clip": 0.0,
+    "dense": 0.0
+   },
+   "oracle_union": 1.0
+  },
+  "multi_doc": {
+   "n": 8,
+   "fused": 0.5,
+   "alone": {
+    "bm25": 1.0,
+    "clip": 0.0,
+    "dense": 1.0
+   },
+   "unique": {
+    "bm25": 0.0,
+    "clip": 0.0,
+    "dense": 0.0
+   },
+   "oracle_union": 1.0
+  }
+ },
+ "full": true,
+ "split": "dev",
+ "per_query": {
+  "q0001": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": true,
+   "hit": false,
+   "complete": false
+  },
+  "q0002": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": true,
+   "hit": false,
+   "complete": false
+  },
+  "q0003": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": true,
+   "hit": true,
+   "complete": true
+  },
+  "q0005": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": false,
+   "hit": true,
+   "complete": true
+  },
+  "q0008": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": false,
+   "hit": true,
+   "complete": true
+  },
+  "q0009": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": false,
+   "hit": true,
+   "complete": true
+  },
+  "q0010": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": true,
+   "hit": false,
+   "complete": false
+  },
+  "q0011": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": false,
+   "hit": true,
+   "complete": true
+  },
+  "q0012": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": true,
+   "hit": true,
+   "complete": true
+  },
+  "q0013": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": false,
+   "hit": true,
+   "complete": true
+  },
+  "q0015": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": true,
+   "hit": false,
+   "complete": false
+  },
+  "q0017": {
+   "type": "table_lookup",
+   "answerable": true,
+   "abstained": true,
+   "hit": false,
+   "complete": false
+  },
+  "q0021": {
+   "type": "multi_doc",
+   "answerable": true,
+   "abstained": true,
+   "hit": false,
+   "complete": false
+  },
+  "q0024": {
+   "type": "multi_doc",
+   "answerable": true,
+   "abstained": true,
+   "hit": false,
+   "complete": false
+  },
+  "q0025": {
+   "type": "multi_doc",
+   "answerable": true,
+   "abstained": true,
+   "hit": false,
+   "complete": false
+  },
+  "q0026": {
+   "type": "multi_doc",
+   "answerable": true,
+   "abstained": true,
+   "hit": false,
+   "complete": false
+  },
+  "q0030": {
+   "type": "multi_doc",
+   "answerable": true,
+   "abstained": true,
+   "hit": true,
+   "complete": true
+  },
+  "q0032": {
+   "type": "multi_doc",
+   "answerable": true,
+   "abstained": true,
+   "hit": true,
+   "complete": true
+  },
+  "q0034": {
+   "type": "multi_doc",
+   "answerable": true,
+   "abstained": false,
+   "hit": true,
+   "complete": true
+  },
+  "q0035": {
+   "type": "multi_doc",
+   "answerable": true,
+   "abstained": false,
+   "hit": true,
+   "complete": true
+  }
+ }
+}

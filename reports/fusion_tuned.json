@@ -1,0 +1,760 @@
+{
+ "k": 5,
+ "folds": 5,
+ "n_dev_answerable": 180,
+ "default": {
+  "channels": [
+   "bm25",
+   "dense",
+   "clip"
+  ],
+  "fusion": "rrf",
+  "rrf_k": 60,
+  "weights": {},
+  "channel_k": 50,
+  "router": {}
+ },
+ "default_dev_hit": 0.9111111111111111,
+ "global": {
+  "grid_size": 90,
+  "final_config": {
+   "channels": [
+    "bm25",
+    "dense",
+    "clip"
+   ],
+   "fusion": "minmax",
+   "rrf_k": 60,
+   "weights": {
+    "bm25": 1.0,
+    "dense": 2.0,
+    "clip": 1.0
+   },
+   "channel_k": 50,
+   "router": {}
+  },
+  "final_dev_hit": 1.0,
+  "nested": {
+   "n": 180,
+   "tuned_hit": {
+    "mean": 1.0,
+    "lo": 0.9791037501849418,
+    "hi": 1.0
+   },
+   "default_hit": 0.9111111111111111,
+   "gain_vs_default_pts": 8.888888888888891,
+   "only_tuned": 16,
+   "only_default": 0,
+   "p_vs_default": 3.0517578125e-05,
+   "selected_per_fold": [
+    "minmax[bm25+dense+clip](bm25=1,clip=1,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 1.0}",
+    "minmax[bm25+dense+clip](bm25=1,clip=1,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 1.0}",
+    "minmax[bm25+dense+clip](bm25=1,clip=1,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 1.0}",
+    "minmax[bm25+dense+clip](bm25=1,clip=0.5,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.5}",
+    "minmax[bm25+dense+clip](bm25=1,clip=1,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 1.0}"
+   ],
+   "selection_stable": false
+  },
+  "full_grid": [
+   {
+    "config": "rrf[bm25+dense+clip] None",
+    "dev_hit": 0.9119
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.0}",
+    "dev_hit": 0.9509
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.25}",
+    "dev_hit": 0.9508
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.5}",
+    "dev_hit": 0.923
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.8452
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.3169
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.278
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.25}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.5}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.6393
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.2891
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.0}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+    "dev_hit": 0.9842
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.5}",
+    "dev_hit": 0.9842
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 1.0}",
+    "dev_hit": 0.9619
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 2.0}",
+    "dev_hit": 0.8451
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 4.0}",
+    "dev_hit": 0.3169
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.0}",
+    "dev_hit": 0.9453
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.25}",
+    "dev_hit": 0.9453
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.5}",
+    "dev_hit": 0.9453
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.9342
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.5225
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.2613
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.0}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.25}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.5}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.8728
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.2835
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.0}",
+    "dev_hit": 0.9953
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+    "dev_hit": 1.0009
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.5}",
+    "dev_hit": 1.0009
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 1.0}",
+    "dev_hit": 0.9953
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 2.0}",
+    "dev_hit": 0.9897
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 4.0}",
+    "dev_hit": 0.5058
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.0}",
+    "dev_hit": 0.9509
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.25}",
+    "dev_hit": 0.9509
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.5}",
+    "dev_hit": 0.9509
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.8896
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.3114
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.2613
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.25}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.5}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "dev_hit": 0.9675
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.7393
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.2891
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.0}",
+    "dev_hit": 0.9842
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+    "dev_hit": 0.9897
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.5}",
+    "dev_hit": 0.9897
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 1.0}",
+    "dev_hit": 0.9897
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 2.0}",
+    "dev_hit": 0.923
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 4.0}",
+    "dev_hit": 0.3114
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.0}",
+    "dev_hit": 0.9509
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.25}",
+    "dev_hit": 0.9508
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.5}",
+    "dev_hit": 0.8841
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.8341
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.3114
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.278
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.25}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.5}",
+    "dev_hit": 0.9286
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "dev_hit": 0.9063
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.6393
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.2891
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.0}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+    "dev_hit": 0.9842
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=0.5,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.5}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=1,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 1.0}",
+    "dev_hit": 0.9175
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=2,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 2.0}",
+    "dev_hit": 0.7561
+   },
+   {
+    "config": "rrf[bm25+dense+clip](bm25=1,clip=4,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 4.0}",
+    "dev_hit": 0.3169
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=0,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.0}",
+    "dev_hit": 0.9564
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.25}",
+    "dev_hit": 0.9564
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=0.5,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 0.5}",
+    "dev_hit": 0.9564
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=1,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.9397
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=2,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.4003
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=4,dense=0.5) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.2947
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=0,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.0}",
+    "dev_hit": 0.9898
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.25}",
+    "dev_hit": 0.9898
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=0.5,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.5}",
+    "dev_hit": 0.9898
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=1,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "dev_hit": 0.9676
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=2,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.8339
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=4,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.3058
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=0,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.0}",
+    "dev_hit": 1.0009
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+    "dev_hit": 1.0009
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=0.5,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.5}",
+    "dev_hit": 1.0009
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=1,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 1.0}",
+    "dev_hit": 1.0009
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=2,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 2.0}",
+    "dev_hit": 0.9675
+   },
+   {
+    "config": "minmax[bm25+dense+clip](bm25=1,clip=4,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 4.0}",
+    "dev_hit": 0.4003
+   }
+  ]
+ },
+ "router": {
+  "grid_size": 48,
+  "final_config": {
+   "channels": [
+    "bm25",
+    "dense",
+    "clip"
+   ],
+   "fusion": "router",
+   "rrf_k": 60,
+   "weights": {},
+   "channel_k": 50,
+   "router": {
+    "lexicon": [
+     "chart",
+     "graph",
+     "plot",
+     "bar",
+     "bars",
+     "screenshot",
+     "screen",
+     "figure",
+     "image",
+     "picture",
+     "photo",
+     "diagram",
+     "stamp",
+     "stamped",
+     "signature",
+     "signed",
+     "handwriting",
+     "handwritten",
+     "ticked",
+     "checkbox",
+     "logo",
+     "icon",
+     "drawn"
+    ],
+    "visual": {
+     "bm25": 1.0,
+     "dense": 1.0,
+     "clip": 1.0
+    },
+    "text": {
+     "bm25": 1.0,
+     "dense": 2.0,
+     "clip": 0.25
+    }
+   }
+  },
+  "final_dev_hit": 0.9833333333333333,
+  "nested": {
+   "n": 180,
+   "tuned_hit": {
+    "mean": 0.9833333333333333,
+    "lo": 0.9521509421982017,
+    "hi": 0.9943160163139086
+   },
+   "default_hit": 0.9111111111111111,
+   "gain_vs_default_pts": 7.222222222222219,
+   "only_tuned": 13,
+   "only_default": 0,
+   "p_vs_default": 0.000244140625,
+   "selected_per_fold": [
+    "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}"
+   ],
+   "selection_stable": false
+  },
+  "full_grid": [
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.9508
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.9508
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 1.0}",
+    "dev_hit": 0.9842
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.9508
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.9508
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 2.0}",
+    "dev_hit": 0.9842
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.9397
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.9397
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.9619
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.9619
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.9675
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 4.0}",
+    "dev_hit": 0.973
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 8.0}",
+    "dev_hit": 0.9341
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 8.0}",
+    "dev_hit": 0.9341
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 8.0}",
+    "dev_hit": 0.9563
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 8.0}",
+    "dev_hit": 0.9563
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 8.0}",
+    "dev_hit": 0.9619
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 0.5, 'clip': 8.0}",
+    "dev_hit": 0.9674
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "dev_hit": 0.9508
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "dev_hit": 0.9508
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 1.0}",
+    "dev_hit": 0.9842
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.9508
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.9508
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.9731
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 2.0}",
+    "dev_hit": 0.9842
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.9453
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.9453
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.9675
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.9675
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.973
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 4.0}",
+    "dev_hit": 0.9786
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 8.0}",
+    "dev_hit": 0.9341
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 8.0}",
+    "dev_hit": 0.9341
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 8.0}",
+    "dev_hit": 0.9564
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 8.0}",
+    "dev_hit": 0.9564
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 8.0}",
+    "dev_hit": 0.9619
+   },
+   {
+    "config": "router(k=60) {'bm25': 1.0, 'dense': 1.0, 'clip': 8.0}",
+    "dev_hit": 0.9675
+   }
+  ]
+ },
+ "router_vs_global": {
+  "n": 180,
+  "diff_pts": -1.6666666666666718,
+  "lo": -3.888888888888889,
+  "hi": 0.0,
+  "p": 0.25,
+  "only_router": 0,
+  "only_global": 3,
+  "margin_pts": 3.0,
+  "routed_share": 0.2,
+  "mde_pts_at_routed_share": 10.0
+ },
+ "router_adoption": {
+  "adopted": false,
+  "conditions": {
+   "H2b_passed": true,
+   "recall_floor_met_on_visual_only": true,
+   "beats_tuned_global_by_margin": false,
+   "paired_test_significant": false
+  },
+  "reasons": [
+   "router - global = -1.7 pts < margin 3.0",
+   "paired p=0.250 >= 0.05"
+  ],
+  "floor": {
+   "group": "visual_only",
+   "ok": true,
+   "recall": 1.0,
+   "n": 24,
+   "floor": 0.5,
+   "reason": ""
+  },
+  "router_vs_global": {
+   "n": 180,
+   "diff_pts": -1.6666666666666718,
+   "lo": -3.888888888888889,
+   "hi": 0.0,
+   "p": 0.25,
+   "only_router": 0,
+   "only_global": 3,
+   "margin_pts": 3.0,
+   "routed_share": 0.2,
+   "mde_pts_at_routed_share": 10.0
+  }
+ },
+ "router_scope": {
+  "conflict": {
+   "recall": 0.0,
+   "n": 6,
+   "in_scope": false
+  },
+  "lexical": {
+   "recall": 0.4444444444444444,
+   "n": 27,
+   "in_scope": false
+  },
+  "visual_only": {
+   "recall": 1.0,
+   "n": 24,
+   "in_scope": true
+  }
+ },
+ "selected": "global",
+ "selection_reason": "global kept: router - global = -1.7 pts < margin 3.0; paired p=0.250 >= 0.05",
+ "h2b": {
+  "status": "PASS",
+  "diff": 87.5,
+  "lo": 75.0,
+  "hi": 100.0,
+  "n": 24
+ },
+ "split": "dev"
+}

@@ -1,0 +1,62 @@
+{
+ "reference_ratio": 3.0,
+ "reference_threshold": 0.1777,
+ "table": [
+  {
+   "ratio": 1,
+   "threshold": 0.1777,
+   "unans_abstained": 5,
+   "ans_abstained": 3,
+   "cost": 10.0,
+   "abstain_unanswerable": 0.4166666666666667,
+   "false_abstain": 0.016666666666666666
+  },
+  {
+   "ratio": 2,
+   "threshold": 0.1777,
+   "unans_abstained": 5,
+   "ans_abstained": 3,
+   "cost": 17.0,
+   "abstain_unanswerable": 0.4166666666666667,
+   "false_abstain": 0.016666666666666666
+  },
+  {
+   "ratio": 3,
+   "threshold": 0.1777,
+   "unans_abstained": 5,
+   "ans_abstained": 3,
+   "cost": 24.0,
+   "abstain_unanswerable": 0.4166666666666667,
+   "false_abstain": 0.016666666666666666
+  },
+  {
+   "ratio": 5,
+   "threshold": 0.1777,
+   "unans_abstained": 5,
+   "ans_abstained": 3,
+   "cost": 38.0,
+   "abstain_unanswerable": 0.4166666666666667,
+   "false_abstain": 0.016666666666666666
+  },
+  {
+   "ratio": 10,
+   "threshold": 0.4917,
+   "unans_abstained": 10,
+   "ans_abstained": 34,
+   "cost": 54.0,
+   "abstain_unanswerable": 0.8333333333333334,
+   "false_abstain": 0.18888888888888888
+  }
+ ],
+ "break_even_ratios": [
+  1.0,
+  6.25
+ ],
+ "stable_interval": [
+  1.0,
+  6.0
+ ],
+ "n_unanswerable": 12,
+ "n_answerable": 180,
+ "note": "stable_interval = contiguous-or-not ratios (grid step 0.25) at which the cost-minimising threshold equals the one at the reference ratio"
+}

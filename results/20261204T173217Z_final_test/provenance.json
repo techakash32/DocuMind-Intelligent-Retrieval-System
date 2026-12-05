@@ -1,0 +1,10 @@
+{
+ "git_commit": "64f6e919862a6c362b4ad18f524dd31483c40a39",
+ "args": {
+  "strategy": "layout",
+  "k": 5,
+  "split": "test",
+  "llm": "ollama",
+  "limit": null
+ }
+}

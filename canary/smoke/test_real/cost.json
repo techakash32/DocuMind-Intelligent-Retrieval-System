@@ -1,0 +1,16 @@
+{
+ "n_queries": 5,
+ "wall_s_total": 10.715,
+ "wall_s_mean": 2.143,
+ "wall_s_p95": 4.225,
+ "llm_tokens": {
+  "prompt_tokens": 967,
+  "output_tokens": 19
+ },
+ "vision": {
+  "n_images": 2,
+  "latency_s_total": 33.07429610000145,
+  "tokens_total": 1244
+ },
+ "index_bytes": 8947
+}

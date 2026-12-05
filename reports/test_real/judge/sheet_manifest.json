@@ -1,0 +1,46 @@
+{
+ "method": "stratified by query type, equal allocation (round-robin), seeded shuffle of row order; opaque row ids",
+ "n_requested": 60,
+ "n": 60,
+ "seed": 0,
+ "pool_answered_by_type": {
+  "adversarial_version": 6,
+  "ambiguous": 6,
+  "exact_id": 8,
+  "factoid_text": 16,
+  "multi_doc": 10,
+  "ph_conflict": 4,
+  "ph_text": 22,
+  "ph_visual": 16,
+  "table_lookup": 8,
+  "visual_chart": 10,
+  "visual_screenshot": 8
+ },
+ "chosen_by_type": {
+  "adversarial_version": 6,
+  "ambiguous": 6,
+  "exact_id": 6,
+  "factoid_text": 6,
+  "multi_doc": 6,
+  "ph_conflict": 4,
+  "ph_text": 6,
+  "ph_visual": 5,
+  "table_lookup": 5,
+  "visual_chart": 5,
+  "visual_screenshot": 5
+ },
+ "min_per_type": 4,
+ "max_per_type": 6,
+ "answerable_types_with_zero_graded_rows": [],
+ "sheet_sha256": "52f83e87865cf688062801acc7a6885620926da81590a620b8f26a829e144a81",
+ "columns_shown_to_grader": [
+  "row_id",
+  "question",
+  "reference",
+  "answer",
+  "cited_passages",
+  "human_answer",
+  "human_citations"
+ ],
+ "note": "pooled kappa is over this stratified design; per-type kappa is underpowered and not reported (exact agreement per type is)"
+}

@@ -1,0 +1,40 @@
+{
+ "model_revisions": {
+  "laion/CLIP-ViT-B-32-laion2B-s34B-b79K": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+  "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+ },
+ "text_embedder": "all-MiniLM-L6-v2",
+ "clip_embedder": "open_clip:ViT-B-32:laion2b_s34b_b79k",
+ "vision": "ollama:qwen3.5:4b:structured",
+ "strategy": "layout",
+ "k": 5,
+ "llm": "qwen2.5:7b",
+ "stub_models": false,
+ "retriever_config": "rrf[bm25+dense+clip]",
+ "gate": "reports\\dev_real\\gate.json",
+ "split_hash": "ac0e3c7559137a1b046d1bf2748e23c2bab8d280d0a19cfaa5a516cf1fe47569",
+ "split": "dev",
+ "prompt_hashes": {
+  "answerer_system_prompt": "0e1436a00254c1ef75f9072a159f0ae7c00cd9288eff5fba7fe726cadcdca6ed",
+  "answerer_context_format": "1695a6a16d21d9f68c29fc1a2a9e01e421df439e58e20b4f6dfbb02af8fde3af",
+  "vlm_caption_prompt": "7dbfea4ee5952efa1e607e7430087ebb193f8c3a6f173632f8cbe1df58190a6e",
+  "vlm_structured_prompt": "fc6aa3be7c0c03173f2402bad5f5f899d6cfed81e112613517dff8d4eb136653",
+  "vlm_output_rendering": "6ffe66c9b259c373dc1095ef3ca3bc0fefcc21cc7069ac66ee9cf9af868d171d",
+  "judge_rubric": "3d82c80b37016fff2afaa279d660b2213a45af82c743b1005ad45a2b303ae7c1",
+  "judge_io": "17b812cb5c8a698bba9dc7798fe8b91c3bcccce05cfb7516e8d5b866662106c8",
+  "router_lexicon": "20aaaee2dd4e76edc094a8df39c8b1b20bee1fba3af1c67bba6cd1733bbebf89",
+  "decoding": "da1e58453b8e1e91a9392d6e56926f1b8d4a7a5b51f6b6b6c4c6f3a339a5dca7"
+ },
+ "determinism": {
+  "temperature": 0.0,
+  "seed": 0,
+  "note": "temperature 0 and a fixed seed on the answerer, the VLM and the judge: low variance, not bit-identical (Ollama on a GPU is not bit-exact)",
+  "sent": []
+ },
+ "finished_at": "2026-12-04T08:29:50+00:00",
+ "n_planned": 20,
+ "n_failed": 0,
+ "failed_qids": [],
+ "vision_failed": 0,
+ "vision_unparsed": 0
+}

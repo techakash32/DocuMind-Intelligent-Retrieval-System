@@ -140,7 +140,7 @@ def expand_lexicon(client, model: str, seed_words: list[str], n: int = 30) -> li
     """Ask a (different) local model for related words. It sees ONLY the seed keywords, never queries or labels."""
     raw = client.chat(model, [{"role": "user", "content": "These words signal that a question is about a picture, chart or screen rather than text: "
                                + ", ".join(seed_words) + f". List {n} other single English words or short noun forms people use for the same idea. "
-                               "Reply with a JSON array of lowercase strings only."}], temperature=0.0, json_mode=False)
+                               "Reply with a JSON array of lowercase strings only."}], temperature=0.0, json_mode=False, think=False, num_ctx=4096)  # qwen3.x would otherwise think for minutes
     m = re.search(r"\[.*\]", raw, re.S)
     try:
         words = json.loads(m.group(0)) if m else []

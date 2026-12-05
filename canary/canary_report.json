@@ -1,0 +1,162 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "name": "text_embedder_dim",
+   "ok": true,
+   "message": "dim 384",
+   "seconds": 0.08124620000126015,
+   "soft": false,
+   "detail": {
+    "dim": 384
+   }
+  },
+  {
+   "name": "clip_unit_norm_and_dim",
+   "ok": true,
+   "message": "",
+   "seconds": 0.0,
+   "soft": false,
+   "detail": {
+    "max_norm_deviation": 5.960464477539063e-08,
+    "dim": 512
+   }
+  },
+  {
+   "name": "clip_color_binding",
+   "ok": true,
+   "message": "",
+   "seconds": 0.0,
+   "soft": false,
+   "detail": {
+    "correct_of_3": 3
+   }
+  },
+  {
+   "name": "fusion_total_order",
+   "ok": true,
+   "message": "",
+   "seconds": 0.00017800000023271423,
+   "soft": false,
+   "detail": {}
+  },
+  {
+   "name": "vlm_json_extraction",
+   "ok": true,
+   "message": "parsed on attempt 1",
+   "seconds": 15.329108300000371,
+   "soft": false,
+   "detail": {
+    "attempts": 1,
+    "latency_s": 15.329049700001633,
+    "tokens": 402
+   }
+  },
+  {
+   "name": "llm_citation_format",
+   "ok": true,
+   "message": "cited [3]",
+   "seconds": 18.577289999999266,
+   "soft": false,
+   "detail": {}
+  },
+  {
+   "name": "canary_queries_info",
+   "ok": true,
+   "message": "2/5 canary queries behaved as expected (informational)",
+   "seconds": 0.0,
+   "soft": true,
+   "detail": {
+    "queries": [
+     {
+      "id": "c1_text",
+      "kind": "text",
+      "ok": false,
+      "answer": "[3]"
+     },
+     {
+      "id": "c2_image",
+      "kind": "image",
+      "ok": false,
+      "answer": "I couldn't find enough evidence in the indexed documents to answer that."
+     },
+     {
+      "id": "c3_chart",
+      "kind": "chart",
+      "ok": true,
+      "answer": "EMEA: 9.0 [1]"
+     },
+     {
+      "id": "c4_unanswerable",
+      "kind": "unanswerable",
+      "ok": true,
+      "answer": "I couldn't find enough evidence in the indexed documents to answer that."
+     },
+     {
+      "id": "c5_citation",
+      "kind": "citation",
+      "ok": false,
+      "answer": "[3]"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinism_repeat",
+   "ok": true,
+   "message": "identical on repeat (temperature 0, fixed seed)",
+   "seconds": 0.0,
+   "soft": true,
+   "detail": {
+    "identical": true
+   }
+  },
+  {
+   "name": "report_build_smoke",
+   "ok": true,
+   "message": "5 real traces -> analysis -> judge sampler -> report: 8 NOT RUN rows, no placeholders (see canary\\smoke\\PORTFOLIO_SMOKE.md)",
+   "seconds": 10.844220400000268,
+   "soft": false,
+   "detail": {}
+  },
+  {
+   "name": "judge_labels",
+   "ok": true,
+   "message": "labels valid",
+   "seconds": 13.59836340000038,
+   "soft": false,
+   "detail": {
+    "sanity_ok": true
+   }
+  },
+  {
+   "name": "stage_timing",
+   "ok": true,
+   "message": "",
+   "seconds": 0.0,
+   "soft": false,
+   "detail": {
+    "embed_s": 0.08125459999973828,
+    "vlm_per_image_s": 15.329108300000371,
+    "llm_per_query_s": 18.57729659999859
+   }
+  }
+ ],
+ "timings": {
+  "embed_s": 0.08125459999973828,
+  "vlm_per_image_s": 15.329108300000371,
+  "llm_per_query_s": 18.57729659999859
+ },
+ "models": {
+  "text": "all-MiniLM-L6-v2",
+  "clip": "open_clip:ViT-B-32:laion2b_s34b_b79k",
+  "vision": "ollama:qwen3.5:4b:structured",
+  "llm": "ollama",
+  "stub": false
+ },
+ "touched": {
+  "bench": false,
+  "ledger": false,
+  "note": "canary uses its own corpus under this directory only"
+ }
+}

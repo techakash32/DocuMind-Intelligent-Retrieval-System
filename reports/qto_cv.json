@@ -1,0 +1,115 @@
+{
+ "k": 5,
+ "types": {
+  "adversarial_version": {
+   "n": 9,
+   "tuned": 1.0,
+   "best_single": 1.0,
+   "default": 0.7777777777777778,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+   "best_single_cfg": "rrf[dense]"
+  },
+  "ambiguous": {
+   "n": 9,
+   "tuned": 1.0,
+   "best_single": 1.0,
+   "default": 1.0,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+   "best_single_cfg": "rrf[dense]"
+  },
+  "exact_id": {
+   "n": 12,
+   "tuned": 1.0,
+   "best_single": 0.9166666666666666,
+   "default": 1.0,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+   "best_single_cfg": "rrf[dense]"
+  },
+  "factoid_text": {
+   "n": 24,
+   "tuned": 1.0,
+   "best_single": 1.0,
+   "default": 1.0,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+   "best_single_cfg": "rrf[dense]"
+  },
+  "multi_doc": {
+   "n": 15,
+   "tuned": 1.0,
+   "best_single": 1.0,
+   "default": 0.7333333333333333,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+   "best_single_cfg": "rrf[dense]"
+  },
+  "ph_conflict": {
+   "n": 6,
+   "tuned": 1.0,
+   "best_single": 0.8333333333333334,
+   "default": 1.0,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+   "best_single_cfg": "rrf[dense]"
+  },
+  "ph_text": {
+   "n": 42,
+   "tuned": 0.9523809523809523,
+   "best_single": 0.5952380952380952,
+   "default": 0.8809523809523809,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=1) {'bm25': 1.0, 'dense': 1.0, 'clip': 0.25}",
+   "best_single_cfg": "rrf[bm25]"
+  },
+  "ph_visual": {
+   "n": 24,
+   "tuned": 1.0,
+   "best_single": 1.0,
+   "default": 1.0,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=1,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 1.0}",
+   "best_single_cfg": "rrf[dense]"
+  },
+  "table_lookup": {
+   "n": 12,
+   "tuned": 1.0,
+   "best_single": 1.0,
+   "default": 0.5833333333333334,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+   "best_single_cfg": "rrf[dense]"
+  },
+  "visual_chart": {
+   "n": 15,
+   "tuned": 1.0,
+   "best_single": 0.8666666666666667,
+   "default": 1.0,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+   "best_single_cfg": "rrf[dense]"
+  },
+  "visual_screenshot": {
+   "n": 12,
+   "tuned": 1.0,
+   "best_single": 1.0,
+   "default": 1.0,
+   "tuned_cfg": "minmax[bm25+dense+clip](bm25=1,clip=0.25,dense=2) {'bm25': 1.0, 'dense': 2.0, 'clip': 0.25}",
+   "best_single_cfg": "rrf[dense]"
+  }
+ },
+ "n": 180,
+ "tuned_vs_best_single": {
+  "diff_pts": 10.555555555555562,
+  "lo": 6.111111111111111,
+  "hi": 15.0,
+  "p": 3.814697265625e-06,
+  "only_tuned": 19,
+  "only_other": 0
+ },
+ "tuned_vs_default": {
+  "diff_pts": 7.777777777777784,
+  "lo": 3.888888888888889,
+  "hi": 11.666666666666666,
+  "p": 0.0001220703125,
+  "only_tuned": 14,
+  "only_other": 0
+ },
+ "types_where_tuned_beats_best_single": 4,
+ "types_where_tuned_ties": 7,
+ "distinct_configs_chosen": 3,
+ "type_specific": true,
+ "stub_models": false
+}
