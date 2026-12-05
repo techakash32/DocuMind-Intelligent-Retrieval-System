@@ -7,27 +7,27 @@ r001,How many more months of warranty does the Cinder M30 have than the Borealis
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Borealis S50 | 33 | 0.9 | 651 | 12 |
 | Borealis T75 | 16 | 1.6 | 494 | 36 |
-| Borealis M20 | 15 | 2.3 | 569 | 12 |",,
+| Borealis M20 | 15 | 2.3 | 569 | 12 |",correct,supported
 r002,After how many months are logging logs purged?,"Required facts, all of which must be present: (18).",[1] Logs from Logging are retained for 18 months before deletion.,"Logging Service Operations Guide > Retention
-Sensitive information must be handled according to the data classification guidelines. Logs from Logging are retained for 18 months before deletion. Audit teams may sample these records to confirm that the process is being followed.",,
+Sensitive information must be handled according to the data classification guidelines. Logs from Logging are retained for 18 months before deletion. Audit teams may sample these records to confirm that the process is being followed.",correct,supported
 r003,What is the fix for ERR-4476?,"Required facts, all of which must be present: (indexer-8).","[1] 
 
 The fix for ERR-4476 involves restarting the indexer-8 service and clearing queue q-68. If the error persists, escalate to the platform team.","Search Runbook > ERR-4476 connection reset
-Symptom: operators see repeated failures on the search path. Action: restart the indexer-8 service and clear queue q-68. Escalate to the platform team if the error persists.",,
+Symptom: operators see repeated failures on the search path. Action: restart the indexer-8 service and clear queue q-68. Escalate to the platform team if the error persists.",correct,supported
 r004,What is the verified intake for APAC in ledger note 5?,"Required facts, all of which must be present: (7.7). The answer must NOT present 4.2 as the answer.",7.7 [1],"Regional Ledger Note 5 > Chart
 Figure 1. Audited revenue by region, ledger note 5
 Audited Revenue by Region - Note 5 (USD M)
 NA: 15.8
 EMEA: 18.4
 APAC: 7.7
-LATAM: 5.6",,
+LATAM: 5.6",correct,supported
 r005,What is the battery life of the Borealis M20?,"Required facts, all of which must be present: (15).",[1],"Borealis Series Catalog > Specifications
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Borealis S50 | 33 | 0.9 | 651 | 12 |
 | Borealis T75 | 16 | 1.6 | 494 | 36 |
-| Borealis M20 | 15 | 2.3 | 569 | 12 |",,
+| Borealis M20 | 15 | 2.3 | 569 | 12 |",wrong,supported
 r006,What is the rotation period in days for ticketing credentials?,"Required facts, all of which must be present: (33).",33 [1],"Ticketing Service Operations Guide > Credentials
-Training materials covering this topic are available in the learning library. Contractors and temporary staff follow the same process as permanent employees. API keys for Ticketing must be rotated every 33 days. Supporting forms and templates are stored alongside the main documentation.",,
+Training materials covering this topic are available in the learning library. Contractors and temporary staff follow the same process as permanent employees. API keys for Ticketing must be rotated every 33 days. Supporting forms and templates are stored alongside the main documentation.",correct,supported
 r007,How many more months of warranty does the Drift M40 have than the Borealis M20?,"Required facts, all of which must be present: (24).","[3] [5] 
 
 The Drift M40 has 36 months of warranty [3], while the Borealis M20 has 12 months of warranty [5]. 
@@ -42,7 +42,7 @@ The Drift M40 has 24 more months of warranty than the Borealis M20.","Drift Seri
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Borealis S50 | 33 | 0.9 | 651 | 12 |
 | Borealis T75 | 16 | 1.6 | 494 | 36 |
-| Borealis M20 | 15 | 2.3 | 569 | 12 |",,
+| Borealis M20 | 15 | 2.3 | 569 | 12 |",correct,supported
 r008,"In the Vault settings screenshot, what is the log level?","Required facts, all of which must be present: (DEBUG).",DEBUG [1],"Vault Setup Guide > Configuration
 Screenshot of the Vault settings page
 Vault Settings
@@ -50,7 +50,7 @@ Request timeout (s): 45
 Max retries: 4
 Region: us-east-1
 Log level: DEBUG
-Enable TLS: ON",,
+Enable TLS: ON",correct,supported
 r009,How many of the review boxes are ticked on approval form 5?,"Required facts, all of which must be present: (1 OR one).",2 [1],"Approval Form 5 > Scan
 Scanned approval form 5
 Approval Form 5
@@ -59,10 +59,10 @@ Legal cleared:
 Security approved:
 Security approved: checked
 stamp: REJECTED
-Signed by: Aiko Tanaka",,
+Signed by: Aiko Tanaka",wrong,unsupported
 r010,"As of 2025, how many vacation days may an employee roll over?","Required facts, all of which must be present: (10).","According to the Paid Time Off Policy (Version 2) [3][1], employees may carry over up to 10 unused vacation days into the next year as of 2025.","Paid Time Off Policy (Version 2)
 This version took effect in March 2025 and supersedes Version 1. || Paid Time Off Policy (Version 2) > Rules
-Changes take effect on the first working day after publication unless stated otherwise. The owner of this document reviews it on a regular schedule and publishes any changes to the intranet. Employees may carry over up to 10 unused vacation days into the next year. Exceptions must be documented and approved before they take effect. Audit teams may sample these records to confirm that the process is being followed.",,
+Changes take effect on the first working day after publication unless stated otherwise. The owner of this document reviews it on a regular schedule and publishes any changes to the intranet. Employees may carry over up to 10 unused vacation days into the next year. Exceptions must be documented and approved before they take effect. Audit teams may sample these records to confirm that the process is being followed.",correct,supported
 r011,"In the Gateway settings screenshot, what is the maximum number of retries?","Required facts, all of which must be present: (3).",3 [1],"Gateway Setup Guide > Configuration
 Screenshot of the Gateway settings page
 Gateway Settings
@@ -70,7 +70,7 @@ Request timeout (s): 30
 Max retries: 3
 Region: us-east-1
 Log level: INFO
-Enable TLS: ON",,
+Enable TLS: ON",correct,supported
 r012,"In the Notifier settings screenshot, what is the request timeout, in seconds?","Required facts, all of which must be present: (15).",[1],"Notifier Setup Guide > Configuration
 Screenshot of the Notifier settings page
 Notifier Settings
@@ -78,28 +78,28 @@ Request timeout (s): 15
 Max retries: 3
 Region: us-west-2
 Log level: INFO
-Enable TLS: ON",,
+Enable TLS: ON",wrong,supported
 r013,What is the battery life of the Drift S90?,"Required facts, all of which must be present: (12).",[1],"Drift Series Catalog > Specifications
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Drift S50 | 12 | 3.1 | 751 | 24 |
 | Drift S90 | 12 | 1.0 | 833 | 36 |
-| Drift M40 | 36 | 1.6 | 989 | 36 |",,
+| Drift M40 | 36 | 1.6 | 989 | 36 |",wrong,supported
 r014,What is the fix for ERR-4451?,"Required facts, all of which must be present: (scheduler-8).",[1] The fix for ERR-4451 involves restarting the scheduler-8 service and clearing queue q-67. Escalate to the platform team if the error persists.,"Search Runbook > ERR-4451 lock contention
-Symptom: operators see repeated failures on the search path. Action: restart the scheduler-8 service and clear queue q-67. Escalate to the platform team if the error persists.",,
+Symptom: operators see repeated failures on the search path. Action: restart the scheduler-8 service and clear queue q-67. Escalate to the platform team if the error persists.",wrong,supported
 r015,"What was EMEA revenue in Q4 FY24, in USD millions?","Required facts, all of which must be present: (9.5).",[1],"Quarterly Business Review Q4 FY24 > Revenue by region
 Figure 1. Revenue by region, Q4 FY24
 Revenue by Region - Q4 FY24 (USD M)
 NA: 6.2
 EMEA: 9.5
 APAC: 13.2
-LATAM: 14.1",,
+LATAM: 14.1",wrong,supported
 r016,What is the verified intake for NA in ledger note 5?,"Required facts, all of which must be present: (15.8). The answer must NOT present 17.4 as the answer.",15.8 [1],"Regional Ledger Note 5 > Chart
 Figure 1. Audited revenue by region, ledger note 5
 Audited Revenue by Region - Note 5 (USD M)
 NA: 15.8
 EMEA: 18.4
 APAC: 7.7
-LATAM: 5.6",,
+LATAM: 5.6",correct,supported
 r017,Tell me the battery life for the S50 model.,"The question is ambiguous. A correct answer gives the value for EACH candidate, named, or asks which is meant: Borealis S50 = 33; Drift S50 = 12","The battery life for the S50 model is 12 hours for both the Drift S50 and Borealis S50, as stated in [1] and [2].","Drift Series Catalog > Specifications
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Drift S50 | 12 | 3.1 | 751 | 24 |
@@ -108,19 +108,19 @@ r017,Tell me the battery life for the S50 model.,"The question is ambiguous. A c
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Borealis S50 | 33 | 0.9 | 651 | 12 |
 | Borealis T75 | 16 | 1.6 | 494 | 36 |
-| Borealis M20 | 15 | 2.3 | 569 | 12 |",,
+| Borealis M20 | 15 | 2.3 | 569 | 12 |",wrong,unsupported
 r018,Which service needs to be restarted to resolve ERR-4430?,"Required facts, all of which must be present: (mailer-relay-11).",[1],"Gateway Runbook > ERR-4430 upstream timeout
-Symptom: operators see repeated failures on the gateway path. Action: restart the mailer-relay-11 service and clear queue q-27. Escalate to the platform team if the error persists.",,
+Symptom: operators see repeated failures on the gateway path. Action: restart the mailer-relay-11 service and clear queue q-27. Escalate to the platform team if the error persists.",wrong,supported
 r019,What does the Aurora M10 set a buyer back?,"Required facts, all of which must be present: (1238).",The Aurora M10 costs $1238 [1].,"Aurora Series Catalog > Specifications
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Aurora X200 | 28 | 3.4 | 1007 | 36 |
 | Aurora S60 | 11 | 1.0 | 1296 | 12 |
-| Aurora M10 | 31 | 2.4 | 1238 | 12 |",,
+| Aurora M10 | 31 | 2.4 | 1238 | 12 |",correct,supported
 r020,"Under the latest policy, how many days a week can staff work remotely?","Required facts, all of which must be present: (3).",3 days per week [2][4],"Remote Work Policy (Version 2) > Rules
 Any deviation from the standard process should be reported as soon as it is noticed. Employees may work remotely up to 3 days per week. This guidance applies across all regions unless a regional addendum says otherwise. || Remote Work Policy (Version 2)
-This version took effect in March 2025 and supersedes Version 1.",,
+This version took effect in March 2025 and supersedes Version 1.",correct,supported
 r021,Which service needs to be restarted to resolve ERR-4401?,"Required facts, all of which must be present: (api-proxy-9).",[1],"Gateway Runbook > ERR-4401 lock contention
-Symptom: operators see repeated failures on the gateway path. Action: restart the api-proxy-9 service and clear queue q-80. Escalate to the platform team if the error persists.",,
+Symptom: operators see repeated failures on the gateway path. Action: restart the api-proxy-9 service and clear queue q-80. Escalate to the platform team if the error persists.",wrong,supported
 r022,Tell me the price for the S50 model.,"The question is ambiguous. A correct answer gives the value for EACH candidate, named, or asks which is meant: Borealis S50 = 651; Drift S50 = 751",The price for the S50 model is $751 for the Drift S50 [1] and $651 for the Borealis S50 [2].,"Drift Series Catalog > Specifications
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Drift S50 | 12 | 3.1 | 751 | 24 |
@@ -129,22 +129,22 @@ r022,Tell me the price for the S50 model.,"The question is ambiguous. A correct 
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Borealis S50 | 33 | 0.9 | 651 | 12 |
 | Borealis T75 | 16 | 1.6 | 494 | 36 |
-| Borealis M20 | 15 | 2.3 | 569 | 12 |",,
+| Borealis M20 | 15 | 2.3 | 569 | 12 |",correct,supported
 r023,"Under the latest travel expense policy, how much can an employee claim for meals per day?","Required facts, all of which must be present: (70).",[2],"Travel Meal Expense Policy (Version 2) > Rules
-Employees are expected to keep their records accurate and up to date at all times. The daily meal allowance during business travel is 70 USD. Sensitive information must be handled according to the data classification guidelines. Requests are submitted through the internal portal and routed to the line manager for review.",,
+Employees are expected to keep their records accurate and up to date at all times. The daily meal allowance during business travel is 70 USD. Sensitive information must be handled according to the data classification guidelines. Requests are submitted through the internal portal and routed to the line manager for review.",wrong,supported
 r024,What is the fix for ERR-4405?,"Required facts, all of which must be present: (mailer-relay-15).","[1] 
 
 The fix for ERR-4405 involves restarting the mailer-relay-15 service and clearing queue q-67. If the error persists, escalate to the platform team.","Gateway Runbook > ERR-4405 certificate expired
-Symptom: operators see repeated failures on the gateway path. Action: restart the mailer-relay-15 service and clear queue q-67. Escalate to the platform team if the error persists.",,
+Symptom: operators see repeated failures on the gateway path. Action: restart the mailer-relay-15 service and clear queue q-67. Escalate to the platform team if the error persists.",correct,supported
 r025,What is the initial response time target in minutes for urgent mailer issues?,"Required facts, all of which must be present: (12).",[1],"Mailer Service Operations Guide > Support
-Teams should plan ahead and avoid last-minute requests wherever possible. This guidance applies across all regions unless a regional addendum says otherwise. Critical tickets for Mailer receive a first response within 12 minutes. Requests are submitted through the internal portal and routed to the line manager for review. The owner of this document reviews it on a regular schedule and publishes any changes to the intranet.",,
+Teams should plan ahead and avoid last-minute requests wherever possible. This guidance applies across all regions unless a regional addendum says otherwise. Critical tickets for Mailer receive a first response within 12 minutes. Requests are submitted through the internal portal and routed to the line manager for review. The owner of this document reviews it on a regular schedule and publishes any changes to the intranet.",wrong,supported
 r026,What is the battery life of the Borealis S50?,"Required facts, all of which must be present: (33).",[1],"Borealis Series Catalog > Specifications
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Borealis S50 | 33 | 0.9 | 651 | 12 |
 | Borealis T75 | 16 | 1.6 | 494 | 36 |
-| Borealis M20 | 15 | 2.3 | 569 | 12 |",,
+| Borealis M20 | 15 | 2.3 | 569 | 12 |",wrong,supported
 r027,Which service needs to be restarted to resolve ERR-4439?,"Required facts, all of which must be present: (cache-node-2).",cache-node-2 [1],"Ingest Runbook > ERR-4439 lock contention
-Symptom: operators see repeated failures on the ingest path. Action: restart the cache-node-2 service and clear queue q-57. Escalate to the platform team if the error persists.",,
+Symptom: operators see repeated failures on the ingest path. Action: restart the cache-node-2 service and clear queue q-57. Escalate to the platform team if the error persists.",correct,supported
 r028,"How long is the warranty on the Cinder T80, in months?","Required facts, all of which must be present: (36).",[2],"Meeting Notes 33
 The billing service was discussed briefly and an owner was assigned to follow up.
 
@@ -154,7 +154,7 @@ Nobody had updates on the remote work policy this week.
 
 The team reviewed the launch plan for the Cinder T80 and agreed to revisit packaging next month.
 
-Nobody had updates on the paid time off policy this week.",,
+Nobody had updates on the paid time off policy this week.",wrong,unsupported
 r029,How many of the review boxes are ticked on approval form 7?,"Required facts, all of which must be present: (2 OR two).",2 [1],"Approval Form 7 > Scan
 Scanned approval form 7
 Approval Form 7
@@ -165,7 +165,7 @@ Budget reviewed: checked
 Legal cleared: not checked
 Security approved: checked
 stamp: REJECTED
-Signed by: Tariq Aziz",,
+Signed by: Tariq Aziz",correct,supported
 r030,How many more hours of battery does the Cinder M30 have than the Aurora X200?,"Required facts, all of which must be present: (11).","[2] [1]
 
 The Cinder M30 has 39 hours of battery, while the Aurora X200 has 28 hours of battery.
@@ -180,30 +180,30 @@ The Cinder M30 has 11 more hours of battery than the Aurora X200.","Cinder Serie
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Aurora X200 | 28 | 3.4 | 1007 | 36 |
 | Aurora S60 | 11 | 1.0 | 1296 | 12 |
-| Aurora M10 | 31 | 2.4 | 1238 | 12 |",,
+| Aurora M10 | 31 | 2.4 | 1238 | 12 |",correct,supported
 r031,What is the rotation period in days for inventory credentials?,"Required facts, all of which must be present: (113).",[1] API keys for Inventory must be rotated every 113 days.,"Inventory Service Operations Guide > Credentials
-Questions about this section should be directed to the relevant support team. Any deviation from the standard process should be reported as soon as it is noticed. API keys for Inventory must be rotated every 113 days. Exceptions must be documented and approved before they take effect.",,
+Questions about this section should be directed to the relevant support team. Any deviation from the standard process should be reported as soon as it is noticed. API keys for Inventory must be rotated every 113 days. Exceptions must be documented and approved before they take effect.",correct,supported
 r032,"Under the latest time off policy, what is the carryover limit in days?","Required facts, all of which must be present: (10).","[4][1] Under the latest time off policy (Version 2), the carryover limit is up to 10 unused vacation days into the next year.","Paid Time Off Policy (Version 2)
 This version took effect in March 2025 and supersedes Version 1. || Paid Time Off Policy (Version 2) > Rules
-Changes take effect on the first working day after publication unless stated otherwise. The owner of this document reviews it on a regular schedule and publishes any changes to the intranet. Employees may carry over up to 10 unused vacation days into the next year. Exceptions must be documented and approved before they take effect. Audit teams may sample these records to confirm that the process is being followed.",,
+Changes take effect on the first working day after publication unless stated otherwise. The owner of this document reviews it on a regular schedule and publishes any changes to the intranet. Employees may carry over up to 10 unused vacation days into the next year. Exceptions must be documented and approved before they take effect. Audit teams may sample these records to confirm that the process is being followed.",correct,supported
 r033,How much revenue did EMEA generate in Q4 FY25?,"Required facts, all of which must be present: (13.7).",[1],"Quarterly Business Review Q4 FY25 > Revenue by region
 Figure 1. Revenue by region, Q4 FY25
 Revenue by Region - Q4 FY25 (USD M)
 NA: 9.3
 EMEA: 13.7
 APAC: 10.7
-LATAM: 11.8",,
+LATAM: 11.8",wrong,supported
 r034,"Under the newest rules, how many days out of five may staff be away from the office?","Required facts, all of which must be present: (3).",[4] Employees may work remotely up to 3 days per week. [4],"Remote Work Policy (Version 2) > Rules
-Any deviation from the standard process should be reported as soon as it is noticed. Employees may work remotely up to 3 days per week. This guidance applies across all regions unless a regional addendum says otherwise.",,
+Any deviation from the standard process should be reported as soon as it is noticed. Employees may work remotely up to 3 days per week. This guidance applies across all regions unless a regional addendum says otherwise.",correct,supported
 r035,"How long are ticketing logs kept, in months?","Required facts, all of which must be present: (13).",13 months [1],"Ticketing Service Operations Guide > Retention
-Changes take effect on the first working day after publication unless stated otherwise. Logs from Ticketing are retained for 13 months before deletion. Supporting forms and templates are stored alongside the main documentation. Employees are expected to keep their records accurate and up to date at all times.",,
+Changes take effect on the first working day after publication unless stated otherwise. Logs from Ticketing are retained for 13 months before deletion. Supporting forms and templates are stored alongside the main documentation. Employees are expected to keep their records accurate and up to date at all times.",correct,supported
 r036,What is the verified intake for APAC in ledger note 4?,"Required facts, all of which must be present: (3.1). The answer must NOT present 0.5 as the answer.",3.1 [1],"Regional Ledger Note 4 > Chart
 Figure 1. Audited revenue by region, ledger note 4
 Audited Revenue by Region - Note 4 (USD M)
 NA: 2.7
 EMEA: 5.7
 APAC: 3.1
-LATAM: 18.9",,
+LATAM: 18.9",correct,supported
 r037,What is the weight of the X200?,"The question is ambiguous. A correct answer gives the value for EACH candidate, named, or asks which is meant: Aurora X200 = 3.4; Cinder X200 = 1.8","Aurora X200: 3.4 kg [1]
 Cinder X200: 1.8 kg [2]
 Borealis X200: Not available in the provided data [4]","Aurora Series Catalog > Specifications
@@ -218,7 +218,7 @@ Borealis X200: Not available in the provided data [4]","Aurora Series Catalog > 
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Borealis S50 | 33 | 0.9 | 651 | 12 |
 | Borealis T75 | 16 | 1.6 | 494 | 36 |
-| Borealis M20 | 15 | 2.3 | 569 | 12 |",,
+| Borealis M20 | 15 | 2.3 | 569 | 12 |",correct,supported
 r038,"In the Notifier settings screenshot, what is the configured region?","Required facts, all of which must be present: (us-west-2).",[1] us-west-2,"Notifier Setup Guide > Configuration
 Screenshot of the Notifier settings page
 Notifier Settings
@@ -226,7 +226,7 @@ Request timeout (s): 15
 Max retries: 3
 Region: us-west-2
 Log level: INFO
-Enable TLS: ON",,
+Enable TLS: ON",correct,supported
 r039,Tell me the price for the X200 model.,"The question is ambiguous. A correct answer gives the value for EACH candidate, named, or asks which is meant: Aurora X200 = 1007; Cinder X200 = 707",The price for the Aurora X200 model is $1007 [1]. The price for the Cinder X200 model is $707 [2]. The price for the Borealis X200 model is not listed in the provided context.,"Aurora Series Catalog > Specifications
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Aurora X200 | 28 | 3.4 | 1007 | 36 |
@@ -235,13 +235,13 @@ r039,Tell me the price for the X200 model.,"The question is ambiguous. A correct
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Cinder X200 | 37 | 1.8 | 707 | 12 |
 | Cinder T80 | 23 | 1.0 | 813 | 36 |
-| Cinder M30 | 39 | 3.2 | 1118 | 24 |",,
+| Cinder M30 | 39 | 3.2 | 1118 | 24 |",correct,supported
 r040,What is the initial response time target in minutes for urgent billing issues?,"Required facts, all of which must be present: (37).",[1],"Billing Service Operations Guide > Support
-Exceptions must be documented and approved before they take effect. Critical tickets for Billing receive a first response within 37 minutes. Supporting forms and templates are stored alongside the main documentation.",,
+Exceptions must be documented and approved before they take effect. Critical tickets for Billing receive a first response within 37 minutes. Supporting forms and templates are stored alongside the main documentation.",wrong,supported
 r041,What is the renewal period for programmatic secrets used by logging?,"Required facts, all of which must be present: (136).",API keys for Logging must be rotated every 136 days. [2],"Logging Service Operations Guide > Credentials
-Any deviation from the standard process should be reported as soon as it is noticed. Escalations follow the standard chain of command and are tracked until resolved. API keys for Logging must be rotated every 136 days. Training materials covering this topic are available in the learning library. Supporting forms and templates are stored alongside the main documentation.",,
+Any deviation from the standard process should be reported as soon as it is noticed. Escalations follow the standard chain of command and are tracked until resolved. API keys for Logging must be rotated every 136 days. Training materials covering this topic are available in the learning library. Supporting forms and templates are stored alongside the main documentation.",correct,supported
 r042,How long does the search audit trail survive prior to being erased?,"Required facts, all of which must be present: (20).",[1] Logs from Search are retained for 20 months before deletion.,"Search Service Operations Guide > Retention
-Changes take effect on the first working day after publication unless stated otherwise. Logs from Search are retained for 20 months before deletion. Contractors and temporary staff follow the same process as permanent employees.",,
+Changes take effect on the first working day after publication unless stated otherwise. Logs from Search are retained for 20 months before deletion. Contractors and temporary staff follow the same process as permanent employees.",correct,supported
 r043,What is the price of the S50?,"The question is ambiguous. A correct answer gives the value for EACH candidate, named, or asks which is meant: Borealis S50 = 651; Drift S50 = 751","The price of the S50 depends on the model:
 
 - For Drift S50, the price is 751 USD [1].
@@ -260,7 +260,7 @@ Please specify which S50 model you are referring to.","Drift Series Catalog > Sp
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Aurora X200 | 28 | 3.4 | 1007 | 36 |
 | Aurora S60 | 11 | 1.0 | 1296 | 12 |
-| Aurora M10 | 31 | 2.4 | 1238 | 12 |",,
+| Aurora M10 | 31 | 2.4 | 1238 | 12 |",partial,unsupported
 r044,How many more months of warranty does the Cinder T80 have than the Borealis M20?,"Required facts, all of which must be present: (24).","[2][4] 
 
 The Borealis M20 has a warranty of 12 months [2], while the Cinder T80 has a warranty of 36 months [1]. 
@@ -282,7 +282,7 @@ ERR-4473 appeared again in staging and a ticket was opened for the platform team
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Cinder X200 | 37 | 1.8 | 707 | 12 |
 | Cinder T80 | 23 | 1.0 | 813 | 36 |
-| Cinder M30 | 39 | 3.2 | 1118 | 24 |",,
+| Cinder M30 | 39 | 3.2 | 1118 | 24 |",correct,supported
 r045,What is the price of the X200?,"The question is ambiguous. A correct answer gives the value for EACH candidate, named, or asks which is meant: Aurora X200 = 1007; Cinder X200 = 707",The price of the Aurora X200 is $1007 [1]. The price of the Cinder X200 is $707 [2]. The Drift M40 and Borealis T75 are not mentioned in relation to their prices in the given context.,"Aurora Series Catalog > Specifications
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Aurora X200 | 28 | 3.4 | 1007 | 36 |
@@ -291,7 +291,7 @@ r045,What is the price of the X200?,"The question is ambiguous. A correct answer
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Cinder X200 | 37 | 1.8 | 707 | 12 |
 | Cinder T80 | 23 | 1.0 | 813 | 36 |
-| Cinder M30 | 39 | 3.2 | 1118 | 24 |",,
+| Cinder M30 | 39 | 3.2 | 1118 | 24 |",correct,supported
 r046,"In the Exporter settings screenshot, what is the configured region?","Required facts, all of which must be present: (eu-west-2).",[1],"Exporter Setup Guide > Configuration
 Screenshot of the Exporter settings page
 Exporter Settings
@@ -299,14 +299,14 @@ Request timeout (s): 90
 Max retries: 4
 Region: eu-west-2
 Log level: INFO
-Enable TLS: ON",,
+Enable TLS: ON",wrong,supported
 r047,What number is shown for the bar labeled 'Q1' on the Team Delta headcount chart?,"Required facts, all of which must be present: (21.0 OR 21).",21.0 [1],"Team Delta Headcount
 Figure 1. Team Delta headcount by quarter
 Headcount by Quarter - Team Delta
 Q1: 21.0
 Q2: 30.0
 Q3: 48.0
-Q4: 51.0",,
+Q4: 51.0",correct,supported
 r048,"What is the combined price of the Borealis M20 and the Cinder T80, in USD?","Required facts, all of which must be present: (1382).","[1][2]
 
 The price of the Borealis M20 is 569 USD [2], and the price of the Cinder T80 is 813 USD [1]. 
@@ -319,7 +319,7 @@ Therefore, the combined price is 569 + 813 = 1382 USD.","Cinder Series Catalog >
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Borealis S50 | 33 | 0.9 | 651 | 12 |
 | Borealis T75 | 16 | 1.6 | 494 | 36 |
-| Borealis M20 | 15 | 2.3 | 569 | 12 |",,
+| Borealis M20 | 15 | 2.3 | 569 | 12 |",correct,supported
 r049,How many more hours of battery does the Borealis T75 have than the Drift S90?,"Required facts, all of which must be present: (4).","[2][3] 
 
 The Borealis T75 has 16 hours of battery, while the Drift S90 has 12 hours. Therefore, the Borealis T75 has 4 more hours of battery than the Drift S90. [1] [3]","Meeting Notes 09
@@ -339,7 +339,7 @@ Several people asked whether the on-call compensation policy will be updated; no
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Drift S50 | 12 | 3.1 | 751 | 24 |
 | Drift S90 | 12 | 1.0 | 833 | 36 |
-| Drift M40 | 36 | 1.6 | 989 | 36 |",,
+| Drift M40 | 36 | 1.6 | 989 | 36 |",correct,supported
 r050,How many of the review boxes are ticked on approval form 4?,"Required facts, all of which must be present: (2 OR two).",2 [1],"Approval Form 4 > Scan
 Scanned approval form 4
 Approval Form 4
@@ -351,11 +351,11 @@ Legal cleared: checked
 Security approved: not checked
 stamp: APPROVED
 signature: Lukas Berg
-Signed by: Lukas Berg",,
+Signed by: Lukas Berg",correct,supported
 r051,How soon must an engineer acknowledge an urgent payroll incident?,"Required facts, all of which must be present: (28).","[1] mentions that critical tickets for Payroll receive a first response within 28 minutes. However, this does not specify who must acknowledge the incident, only that a response is required. Since the question asks about an engineer specifically, and there is no direct mention of engineers in the provided context, we have insufficient evidence to determine the exact timeframe for an engineer's acknowledgment.
 
 INSUFFICIENT_EVIDENCE","Payroll Service Operations Guide > Support
-The responsible team keeps a log of decisions so that they can be explained later. Escalations follow the standard chain of command and are tracked until resolved. Critical tickets for Payroll receive a first response within 28 minutes. Employees are expected to keep their records accurate and up to date at all times. Sensitive information must be handled according to the data classification guidelines.",,
+The responsible team keeps a log of decisions so that they can be explained later. Escalations follow the standard chain of command and are tracked until resolved. Critical tickets for Payroll receive a first response within 28 minutes. Employees are expected to keep their records accurate and up to date at all times. Sensitive information must be handled according to the data classification guidelines.",partial,supported
 r052,Which region had the lowest revenue in Q1 FY25?,"Required facts, all of which must be present: (APAC).","[1] NA: 10.4
 EMEA: 16.5
 APAC: 3.1
@@ -367,50 +367,50 @@ Revenue by Region - Q1 FY25 (USD M)
 NA: 10.4
 EMEA: 16.5
 APAC: 3.1
-LATAM: 5.5",,
+LATAM: 5.5",correct,supported
 r053,What is the verified intake for LATAM in ledger note 2?,"Required facts, all of which must be present: (11.6). The answer must NOT present 8.7 as the answer.",11.6 [2],"Regional Ledger Note 2 > Chart
 Figure 1. Audited revenue by region, ledger note 2
 Audited Revenue by Region - Note 2 (USD M)
 NA: 3.9
 EMEA: 13.8
 APAC: 12.5
-LATAM: 11.6",,
+LATAM: 11.6",correct,supported
 r054,What is the current limit on remote work days per week?,"Required facts, all of which must be present: (3).","[4] [1] 
 
 The current limit on remote work days per week is 3 days. This information is provided by Remote Work Policy (Version 2), which is the current version. [4] indicates that this version took effect in March 2025 and supersedes Version 1. [1] specifies that employees may work remotely up to 3 days per week according to the current policy.","Remote Work Policy (Version 2)
 This version took effect in March 2025 and supersedes Version 1. || Remote Work Policy (Version 2) > Rules
-Any deviation from the standard process should be reported as soon as it is noticed. Employees may work remotely up to 3 days per week. This guidance applies across all regions unless a regional addendum says otherwise.",,
+Any deviation from the standard process should be reported as soon as it is noticed. Employees may work remotely up to 3 days per week. This guidance applies across all regions unless a regional addendum says otherwise.",correct,supported
 r055,What number is shown for the bar labeled 'Q4' on the Team Echo headcount chart?,"Required facts, all of which must be present: (60.0 OR 60).",60.0 [1],"Team Echo Headcount
 Figure 1. Team Echo headcount by quarter
 Headcount by Quarter - Team Echo
 Q1: 44.0
 Q2: 17.0
 Q3: 39.0
-Q4: 60.0",,
+Q4: 60.0",correct,supported
 r056,"What is the current daily meal allowance for business travel, in USD?","Required facts, all of which must be present: (70).","[4][2] The current daily meal allowance for business travel is 70 USD, as per Version 2 of the policy, which took effect in March 2025 and supersedes Version 1.","Travel Meal Expense Policy (Version 2)
 This version took effect in March 2025 and supersedes Version 1. || Travel Meal Expense Policy (Version 2) > Rules
-Employees are expected to keep their records accurate and up to date at all times. The daily meal allowance during business travel is 70 USD. Sensitive information must be handled according to the data classification guidelines. Requests are submitted through the internal portal and routed to the line manager for review.",,
+Employees are expected to keep their records accurate and up to date at all times. The daily meal allowance during business travel is 70 USD. Sensitive information must be handled according to the data classification guidelines. Requests are submitted through the internal portal and routed to the line manager for review.",correct,supported
 r057,What does the Cinder M30 weigh?,"Required facts, all of which must be present: (3.2).",[1],"Cinder Series Catalog > Specifications
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Cinder X200 | 37 | 1.8 | 707 | 12 |
 | Cinder T80 | 23 | 1.0 | 813 | 36 |
-| Cinder M30 | 39 | 3.2 | 1118 | 24 |",,
+| Cinder M30 | 39 | 3.2 | 1118 | 24 |",wrong,supported
 r058,"What was APAC revenue in Q3 FY25, in USD millions?","Required facts, all of which must be present: (16.4).",18.7 [1],"Quarterly Business Review Q3 FY25 > Revenue by region
 Figure 1. Revenue by region, Q3 FY25
 Revenue by Region - Q3 FY25 (USD M)
 NA: 18.7
 EMEA: 5.3
 APAC: 16.4
-LATAM: 15.3",,
+LATAM: 15.3",wrong,unsupported
 r059,Which region had the highest revenue in Q4 FY24?,"Required facts, all of which must be present: (LATAM).",[1] APAC: 13.2,"Quarterly Business Review Q4 FY24 > Revenue by region
 Figure 1. Revenue by region, Q4 FY24
 Revenue by Region - Q4 FY24 (USD M)
 NA: 6.2
 EMEA: 9.5
 APAC: 13.2
-LATAM: 14.1",,
+LATAM: 14.1",wrong,unsupported
 r060,For how long can the Drift S90 run unplugged?,"Required facts, all of which must be present: (12).",[1] [The Drift S90 can run for 12 hours unplugged.],"Drift Series Catalog > Specifications
 | Model | Battery (h) | Weight (kg) | Price (USD) | Warranty (months) |
 | Drift S50 | 12 | 3.1 | 751 | 24 |
 | Drift S90 | 12 | 1.0 | 833 | 36 |
-| Drift M40 | 36 | 1.6 | 989 | 36 |",,
+| Drift M40 | 36 | 1.6 | 989 | 36 |",correct,supported
