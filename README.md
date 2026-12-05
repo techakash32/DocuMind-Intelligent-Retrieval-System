@@ -4,11 +4,12 @@
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Ollama](https://img.shields.io/badge/LLM-Ollama%20(local)-black)
-![Tests](https://img.shields.io/badge/tests-139%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-161%20passing-brightgreen)
 ![Benchmark](https://img.shields.io/badge/benchmark-200%20queries-orange)
 ![Platform](https://img.shields.io/badge/runs%20on-Windows%20laptop-lightgrey)
 ![Canary](https://img.shields.io/badge/real--model%20canary-passing-brightgreen)
 ![Models](https://img.shields.io/badge/model%20revisions-locked-brightgreen)
+![Test run](https://img.shields.io/badge/test%20run-sealed%2C%20run%20once-blue)
 
 A multimodal retrieval-augmented generation (RAG) system that ingests documents, screenshots and images,
 retrieves **text and visual evidence**, answers with **verifiable citations**, **abstains** when the evidence
@@ -28,8 +29,50 @@ Everything runs **locally** — no cloud APIs, no Docker, no Elasticsearch.
 
 ---
 
+## Results (sealed, single held-out test run)
+
+The evaluation was pre-registered and sealed (2026-12-04 08:45 UTC) before the test split was touched, and the test
+split was run exactly once ([`bench/test_runs.jsonl`](bench/test_runs.jsonl)). Full verdicts, provenance and cost:
+[PORTFOLIO.md](PORTFOLIO.md). Corpus and queries are synthetic, written by the same author.
+
+| Metric (128 test queries: 120 answerable, 8 unanswerable) | Result (95% CI) |
+|---|---|
+| Evidence hit@5 | 100% [97-100] |
+| Complete evidence@5 | 96.7% [92-99] |
+| Answer accuracy (rule-based grader) | 69.2% [60-77] |
+| Citation correctness | 93.9% [88-97] |
+| Abstained on unanswerable | 8 / 8 [68-100] |
+| False abstention on answerable | 5.0% [2-10] |
+
+**Pre-registered hypotheses** (decided on the dev split, by confidence interval):
+
+| Hypothesis | Verdict | Key number |
+|---|---|---|
+| H1: Dense retrieval beats BM25 on paraphrase-hard queries | **PASS** | +38.1 pts [21.4, 54.8], n=42 |
+| H2: Uniform RRF fusion beats the best single channel on the hard split | **FAIL** | -9.5 pts [-21.4, 0.0], n=42 |
+| H2b: Plain RRF underperforms CLIP alone on pixel-only queries | **PASS** | +87.5 pts [75.0, 100.0], n=24 |
+| H3: The VLM binds chart labels to values far better than Tesseract | **PASS** | 100% vs 0%, n=27 |
+| H4: The VLM's accuracy gain is worth its latency | **PASS** | +66 pts at 35x latency (17.1 s vs 0.49 s) |
+| H5p: The evidence gate separates answerable from unanswerable queries | **PASS** | AUC 0.84 [0.68, 0.95] |
+| H6: The LLM judge is trustworthy | **INCONCLUSIVE** | quadratic kappa 0.47 [0.26, 0.67] |
+
+- **Vision:** a structured VLM extractor (qwen3.5:4b) preserves label-value binding on 100% of chart, form and
+  screenshot queries versus 34% for Tesseract (dev, n=53, exact McNemar p<0.0001).
+- **Grader validity:** on 60 rows I graded by hand, the rule-based grader agrees with me at quadratic-weighted
+  kappa 0.93 [0.82, 0.99]. The LLM judge (qwen2.5:7b) reached 0.47 [0.26, 0.67], which is inconclusive against the
+  pre-registered 0.6 bar, so it is not used for headline numbers. It over-credits answers that are only a citation
+  marker.
+- **What failed:** uniform RRF did not beat the best single channel (H2), because text channels outvote the one
+  visual channel. That finding is why the system tunes fusion weights instead of using plain RRF.
+- **Known weakness:** retrieval is strong but answer generation is the bottleneck (69%; 28 of 43 test failures are
+  wrong answers with the right evidence retrieved). Table lookup is weakest at 12.5% (n=8), and several query types
+  have only 4-10 test queries, so their intervals are wide.
+
+---
+
 ## Table of contents
 
+- [Results](#results-sealed-single-held-out-test-run)
 - [Architecture](#architecture)
 - [Key features](#key-features)
 - [What changed from v1](#what-changed-from-v1)
@@ -230,7 +273,7 @@ python scripts/rehearse_protocol.py
 
 ## Verification status
 
-**Verified in development** — 139 tests, including a 35-assertion protocol rehearsal, plus end-to-end runs:
+**Verified in development** — 161 tests, including a 35-assertion protocol rehearsal, plus end-to-end runs:
 
 - parsers (Markdown / DOCX / PDF incl. figure + caption extraction), all three chunkers, span-coverage semantics
 - BM25, fusion, index save/load, gate fitting, metrics, bootstrap CIs
@@ -289,7 +332,7 @@ documind/
                citation_structure.py  baselines.py  report.py  report_build.py  runs.py  smoke.py
   embedding.py  index.py  generation.py  guardrail.py  llm.py  pipeline.py  canary.py
   models_lock.py  determinism.py  config.py  schema.py  text.py  cli.py  api.py
-tests/         139 tests across parsers, retrieval, taxonomy, stats, Ollama client and phases 3–5
+tests/         161 tests across parsers, retrieval, taxonomy, stats, Ollama client and phases 3–5
 bench/         frozen dev/test split, power analysis
 baselines/     regression baselines, bound to the benchmark's SHA-256
 results/       archived runs with provenance (offline stand-in runs only, so far)
