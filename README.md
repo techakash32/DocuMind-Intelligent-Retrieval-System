@@ -1,145 +1,234 @@
-# DocuMind — Intelligent Retrieval System
+<div align="center">
 
-### Visual RAG with Systematic Failure Analysis
+<img src="docs/images/banner.png" alt="DocuMind-Intelligent-Retrieval-System: open-source, fully local multimodal RAG with citations, abstention and failure analysis" width="100%">
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Ollama](https://img.shields.io/badge/LLM-Ollama%20(local)-black)
-![Tests](https://img.shields.io/badge/tests-161%20passing-brightgreen)
-![Benchmark](https://img.shields.io/badge/benchmark-200%20queries-orange)
-![Platform](https://img.shields.io/badge/runs%20on-Windows%20laptop-lightgrey)
-![Canary](https://img.shields.io/badge/real--model%20canary-passing-brightgreen)
-![Models](https://img.shields.io/badge/model%20revisions-locked-brightgreen)
-![Test run](https://img.shields.io/badge/test%20run-sealed%2C%20run%20once-blue)
+# DocuMind-Intelligent-Retrieval-System
 
-A multimodal retrieval-augmented generation (RAG) system that ingests documents, screenshots and images,
-retrieves **text and visual evidence**, answers with **verifiable citations**, **abstains** when the evidence
-is insufficient, and **tells you exactly where the pipeline breaks**.
+**An open-source, fully local multimodal RAG system that reads charts and screenshots, cites its sources, says "I don't know" when it should, and tells you exactly where it breaks.**
 
-That last part is the point. Most RAG repos stop at "it answers questions." DocuMind treats evaluation as a
-first-class feature:
+[![Stars](https://img.shields.io/github/stars/techakash32/DocuMind-Intelligent-Retrieval-System?style=for-the-badge&logo=github&color=yellow)](https://github.com/techakash32/DocuMind-Intelligent-Retrieval-System/stargazers)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)
+![Ollama](https://img.shields.io/badge/LLM-Ollama%20(local)-black?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-161%20passing-brightgreen?style=for-the-badge)
+![Test run](https://img.shields.io/badge/test%20run-sealed%2C%20run%20once-blue?style=for-the-badge)
+![Cloud APIs](https://img.shields.io/badge/cloud%20APIs-0-success?style=for-the-badge)
 
-- a **200-query adversarial benchmark** (plus an 80-query hard split)
-- **chunker-independent relevance labels** defined as character spans
-- a **15-label failure taxonomy** that assigns every query exactly one root cause
-- **ablations with confidence intervals** and paired significance tests
-- a **pre-registered evaluation protocol** sealed by hash, with a CI regression gate
-- an HTML **dashboard** for every run
+[Results](#-results-sealed-single-held-out-test-run) ·
+[How it works](#-how-it-works) ·
+[Algorithms](#-the-algorithms) ·
+[Quick start](#-quick-start-windows-powershell) ·
+[FAQ](#-faq) ·
+[Cite](#-cite-this-project)
 
-Everything runs **locally** — no cloud APIs, no Docker, no Elasticsearch.
+</div>
 
 ---
 
-## Results (sealed, single held-out test run)
+## What is DocuMind?
 
-The evaluation was pre-registered and sealed (2026-12-04 08:45 UTC) before the test split was touched, and the test
-split was run exactly once ([`bench/test_runs.jsonl`](bench/test_runs.jsonl)). Full verdicts, provenance and cost:
-[PORTFOLIO.md](PORTFOLIO.md). Corpus and queries are synthetic, written by the same author.
+**DocuMind (Intelligent Retrieval System) is an open-source retrieval-augmented generation (RAG) system for documents that contain more than text.**
+It ingests PDFs, Word files, Markdown, screenshots and charts; retrieves evidence with three channels (BM25 keyword search, dense embeddings, and CLIP text-to-image search); answers with `[n]` citations that are verified against the retrieved context; **refuses to answer when the evidence is weak**; and labels every failure with one of 15 root causes (retrieval, vision, generation or guardrail).
+It runs **entirely on your own machine** with [Ollama](https://ollama.com), with no cloud APIs, Docker or Elasticsearch.
+
+> **Why it exists:** most RAG demos stop at "it answers questions." DocuMind treats *evaluation as the product*: a frozen benchmark, pre-registered hypotheses, confidence intervals, and a failure taxonomy that shows what to fix next.
+
+### Why DocuMind is different
+
+| | Typical RAG demo | **DocuMind** |
+|---|---|---|
+| Inputs | Text only | PDF, DOCX, Markdown **+ charts, forms, screenshots** |
+| Retrieval | One vector search | **BM25 + dense + CLIP**, fused, with per-hit channel attribution |
+| Hallucination control | "Please don't make things up" in the prompt | **Calibrated evidence gate + model abstention + post-check** |
+| Citations | Whatever was retrieved | **`[n]` markers parsed and verified** against the context |
+| When it's wrong | You don't know why | **One of 15 labelled root causes**, per query |
+| Claims | "Works great!" | **Sealed test split, run once, with 95% CIs** and failed hypotheses reported |
+| Runs on | A cloud API key | **A Windows laptop**, fully offline after model download |
+
+---
+
+## 📊 Results (sealed, single held-out test run)
+
+The evaluation was **pre-registered and sealed (2026-12-04 08:45 UTC) before the test split was touched**, and the test split was run **exactly once** ([`bench/test_runs.jsonl`](bench/test_runs.jsonl)). Full verdicts, provenance and cost: [PORTFOLIO.md](PORTFOLIO.md). The corpus and queries are synthetic and written by the same author.
+
+<p align="center"><img src="docs/images/results-headline.png" alt="DocuMind sealed test results: 100% evidence hit@5, 96.7% complete evidence, 93.9% citation correctness, 69.2% answer accuracy, 8 of 8 unanswerable queries abstained" width="85%"></p>
 
 | Metric (128 test queries: 120 answerable, 8 unanswerable) | Result (95% CI) |
 |---|---|
-| Evidence hit@5 | 100% [97-100] |
-| Complete evidence@5 | 96.7% [92-99] |
-| Answer accuracy (rule-based grader) | 69.2% [60-77] |
-| Citation correctness | 93.9% [88-97] |
-| Abstained on unanswerable | 8 / 8 [68-100] |
-| False abstention on answerable | 5.0% [2-10] |
+| Evidence hit@5 | **100%** [97-100] |
+| Complete evidence@5 | **96.7%** [92-99] |
+| Citation correctness | **93.9%** [88-97] |
+| Answer accuracy (rule-based grader) | **69.2%** [60-77] |
+| Abstained on unanswerable | **8 / 8** [68-100] |
+| False abstention on answerable | **5.0%** [2-10] |
 
-**Pre-registered hypotheses** (decided on the dev split, by confidence interval):
+**The honest reading:** retrieval is excellent, answer generation is the bottleneck. 28 of the 43 non-OK test queries are *wrong answers with the right evidence already retrieved*. That is exactly the kind of finding the failure taxonomy exists to surface.
 
-| Hypothesis | Verdict | Key number |
+### Live evaluation dashboard
+
+Every run produces an interactive HTML dashboard. This is the real one from the sealed test run:
+
+<p align="center"><img src="docs/images/dashboard-top.png" alt="DocuMind evaluation dashboard showing metric cards, failure taxonomy bars and a failures-by-query-type heatmap" width="90%"></p>
+
+### Pre-registered hypotheses (decided by confidence interval, not by vibes)
+
+| Hypothesis | Verdict | Key number (dev split) |
 |---|---|---|
-| H1: Dense retrieval beats BM25 on paraphrase-hard queries | **PASS** | +38.1 pts [21.4, 54.8], n=42 |
-| H2: Uniform RRF fusion beats the best single channel on the hard split | **FAIL** | -9.5 pts [-21.4, 0.0], n=42 |
-| H2b: Plain RRF underperforms CLIP alone on pixel-only queries | **PASS** | +87.5 pts [75.0, 100.0], n=24 |
-| H3: The VLM binds chart labels to values far better than Tesseract | **PASS** | 100% vs 0%, n=27 |
-| H4: The VLM's accuracy gain is worth its latency | **PASS** | +66 pts at 35x latency (17.1 s vs 0.49 s) |
-| H5p: The evidence gate separates answerable from unanswerable queries | **PASS** | AUC 0.84 [0.68, 0.95] |
-| H6: The LLM judge is trustworthy | **INCONCLUSIVE** | quadratic kappa 0.47 [0.26, 0.67] |
+| H1: Dense retrieval beats BM25 on paraphrase-hard queries | ✅ **PASS** | +38.1 pts [21.4, 54.8], n=42 |
+| H2: Uniform RRF fusion beats the best single channel | ❌ **FAIL** | -9.5 pts [-21.4, 0.0], n=42 |
+| H2b: Plain RRF underperforms CLIP alone on pixel-only queries | ✅ **PASS** | +87.5 pts [75.0, 100.0], n=24 |
+| H3: A VLM binds chart labels to values far better than OCR | ✅ **PASS** | 100% vs 0% on charts, n=27 |
+| H4: The VLM's gain is worth its latency | ✅ **PASS** | +66 pts at 35x latency (17.1 s vs 0.49 s) |
+| H5p: The evidence gate separates answerable from unanswerable | ✅ **PASS** | AUC 0.84 [0.68, 0.95] |
+| H6: The LLM judge is trustworthy | ⚠️ **INCONCLUSIVE** | quadratic kappa 0.47 [0.26, 0.67] |
 
-- **Vision:** a structured VLM extractor (qwen3.5:4b) preserves label-value binding on 100% of chart, form and
-  screenshot queries versus 34% for Tesseract (dev, n=53, exact McNemar p<0.0001).
-- **Grader validity:** on 60 rows I graded by hand, the rule-based grader agrees with me at quadratic-weighted
-  kappa 0.93 [0.82, 0.99]. The LLM judge (qwen2.5:7b) reached 0.47 [0.26, 0.67], which is inconclusive against the
-  pre-registered 0.6 bar, so it is not used for headline numbers. It over-credits answers that are only a citation
-  marker.
-- **What failed:** uniform RRF did not beat the best single channel (H2), because text channels outvote the one
-  visual channel. That finding is why the system tunes fusion weights instead of using plain RRF.
-- **Known weakness:** retrieval is strong but answer generation is the bottleneck (69%; 28 of 43 test failures are
-  wrong answers with the right evidence retrieved). Table lookup is weakest at 12.5% (n=8), and several query types
-  have only 4-10 test queries, so their intervals are wide.
+Two of the hypotheses did not pass, and they are reported as such. That is the point of pre-registration.
 
----
+<table>
+<tr>
+<td width="50%"><img src="docs/images/result-dense-vs-bm25.png" alt="Dense retrieval reaches 98% hit@5 versus 60% for BM25 on paraphrase-hard queries"></td>
+<td width="50%"><img src="docs/images/result-vision-vs-ocr.png" alt="A structured vision-language model binds 100% of chart labels to values while Tesseract OCR binds 0%"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/result-chunking.png" alt="Layout-aware chunking raises complete-evidence@5 from 67% to 88% versus fixed-size chunks"></td>
+<td width="50%"><img src="docs/images/result-failure-taxonomy.png" alt="Failure taxonomy of 128 test queries with zero answered wrongly without evidence"></td>
+</tr>
+</table>
 
-## Table of contents
-
-- [Results](#results-sealed-single-held-out-test-run)
-- [Architecture](#architecture)
-- [Key features](#key-features)
-- [What changed from v1](#what-changed-from-v1)
-- [Quick start](#quick-start-windows-powershell)
-- [Reproducing the evaluation](#reproducing-the-evaluation)
-- [Components in depth](#components-in-depth)
-- [Evaluation rigour (Phases 2–5)](#evaluation-rigour-phases-25)
-- [Verification status](#verification-status)
-- [Troubleshooting](#troubleshooting)
-- [Project layout](#project-layout)
-- [Tech stack](#tech-stack)
-- [License note](#license-note)
+- **Vision:** a structured VLM extractor (qwen3.5:4b) preserves label-value binding on **100%** of chart, form and screenshot queries versus **34%** for Tesseract OCR (dev, n=53, exact McNemar p<0.0001).
+- **Chunking:** layout-aware chunking keeps all evidence intact, while small fixed-size chunks split 20% of it (complete-evidence@5: 88% vs 67%, 260 queries, p<0.001).
+- **Grader validity:** on 60 rows graded by hand, the rule-based grader agrees with the human at quadratic-weighted kappa **0.93** [0.82, 0.99]. The LLM judge (qwen2.5:7b) reached 0.47 [0.26, 0.67], inconclusive against the pre-registered 0.6 bar, so **it is not used for headline numbers**. It over-credits answers that are only a citation marker.
+- **What failed:** uniform RRF did not beat the best single channel (H2), because text channels outvote the one visual channel. That finding is why the shipped retriever uses **weighted min-max fusion** (dense weight 2), chosen by nested cross-validation.
+- **Known weaknesses:** table lookup is the weakest query type (12.5%, n=8); several query types have only 4-10 test queries, so their intervals are wide; the 7B answerer is slow on a laptop (about 102 s per query on average).
 
 ---
 
-## Architecture
+## 🧠 How it works
 
-```
- PDF / DOCX / MD / PNG ──► layout-preserving parsers ──► blocks (heading, table, paragraph, image)
-                                   │
-        images ──► VLM caption + OCR (qwen3.5:4b via Ollama, or Tesseract)
-                                   │
-                  chunking: fixed | semantic | layout-aware     (+ one chunk per image)
-                                   │
-     ┌─────────────────────────────┼────────────────────────────┐
-   BM25 (text, captions, OCR)   dense text embeddings       CLIP (text → raw image pixels)
-     └───────────── fusion: RRF / min-max, per-hit channel attribution ─────────────┘
-                                   │
-          evidence gate (calibrated) ──abstain──►  "insufficient evidence"
-                                   │
-              LLM (qwen2.5:7b) answers with [n] citations ──► post-check (unsupported values, dangling cites)
+<p align="center"><img src="docs/images/architecture.svg" alt="DocuMind architecture: parsers and vision extraction feed chunking, then BM25, dense and CLIP retrieval are fused, passed through an evidence gate, answered by the LLM with citations and post-checked" width="100%"></p>
+
+### One query, end to end
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant R as Retriever (BM25 + Dense + CLIP)
+    participant F as Fusion
+    participant G as Evidence gate
+    participant L as LLM (qwen2.5:7b)
+    participant P as Post-check
+    U->>R: question
+    R->>F: ranked lists from 3 channels
+    F->>G: top-k fused chunks + channel attribution
+    alt evidence too weak
+        G-->>U: "Insufficient evidence" (abstain)
+    else evidence sufficient
+        G->>L: grounded prompt with numbered passages
+        L->>P: answer with [n] citations
+        P-->>U: answer + verified citations (or flagged / abstained)
+    end
 ```
 
+### The three guardrail layers
+
+```mermaid
+flowchart LR
+    A[Retrieved evidence] --> B{"Layer 1<br/>Calibrated logistic<br/>evidence gate"}
+    B -- "p(answerable) low" --> X[Abstain]
+    B -- "p high" --> C[LLM generates answer]
+    C --> D{"Layer 2<br/>Model-side abstention<br/>INSUFFICIENT_EVIDENCE"}
+    D -- "model refuses" --> X
+    D -- "answers" --> E{"Layer 3<br/>Post-check"}
+    E -- "dangling citation or<br/>unsupported number/ID" --> Y[Flag, or abstain with --strict]
+    E -- "all supported" --> Z[Verified answer]
+```
+
 ---
 
-## Key features
+## 🧮 The algorithms
+
+<details open>
+<summary><b>1. BM25 keyword retrieval</b></summary>
+
+For a query term *q* in chunk *d* (parameters `k1 = 1.5`, `b = 0.75`):
+
+```
+score(d, q) = IDF(q) × tf(q, d) × (k1 + 1) / ( tf(q, d) + k1 × (1 − b + b × |d| / avgdl) )
+```
+
+BM25 runs over chunk text, VLM captions, and OCR text, so exact IDs and error codes (`ERR-4476`) are found reliably.
+</details>
+
+<details open>
+<summary><b>2. Dense retrieval and CLIP text-to-image</b></summary>
+
+- **Dense:** `all-MiniLM-L6-v2` embeds chunks and queries (384 dimensions); similarity is the cosine of unit vectors.
+- **CLIP:** `ViT-B-32 / LAION-2B` embeds the **raw image pixels** and the query text into one space, so a query like *"which bar is tallest in the revenue chart?"* can match an image even when no text describes it.
+- Dense beat BM25 on paraphrase-hard queries by **+38.1 points** (H1); CLIP alone beat plain RRF by **+87.5 points** on pixel-only queries (H2b).
+</details>
+
+<details open>
+<summary><b>3. Fusion: Reciprocal Rank Fusion and weighted min-max</b></summary>
+
+```
+RRF(d)    = Σ over channels c   w_c / ( 60 + rank_c(d) )
+MinMax(d) = Σ over channels c   w_c × ( s_c(d) − min_c ) / ( max_c − min_c )
+```
+
+Every hit records **which channel ranked it where**, so the evaluation reports each channel's recall alone, the fused recall, the oracle union, and each channel's *unique* contribution per query type.
+Plain RRF failed pre-registered hypothesis H2 (text channels outvote the visual channel), so the shipped configuration is **min-max fusion with weights `bm25=1, dense=2, clip=1`**, selected by nested cross-validation.
+</details>
+
+<details>
+<summary><b>4. Layout-aware chunking and span-based relevance</b></summary>
+
+Parsers emit **typed blocks** (heading, table, paragraph, image). The layout chunker splits on block boundaries, keeps tables whole (or repeats the heading path), and gives every image its own chunk.
+
+Gold relevance is defined as **character spans of the parsed document**, not chunk IDs, so one label set is valid under every chunking strategy:
+
+- **hit@k:** at least one gold span is covered by a top-k chunk
+- **complete evidence@k:** *all* gold spans are covered
+- **fragmentation rate:** share of gold evidence that no single chunk contains intact (20% for small fixed chunks, 0% for layout-aware)
+</details>
+
+<details>
+<summary><b>5. Calibrated evidence gate</b></summary>
+
+A logistic regression over embedder-independent signals (idf-weighted query-term coverage, top-1 dense and CLIP similarity, and channel agreement):
+
+```
+p(answerable) = σ( w · features + b )        abstain if p < threshold
+```
+
+The threshold is chosen from a **cost ratio** (a hallucination is weighted 3× worse than an unnecessary abstention), fit on the dev split and reported on the held-out test split. It separates answerable from unanswerable queries with **AUC 0.84 [0.68, 0.95]** (H5p).
+</details>
+
+<details>
+<summary><b>6. Statistics used to make claims</b></summary>
+
+Bootstrap and Wilson confidence intervals, exact McNemar test for paired comparisons, Holm correction for multiple hypotheses, quadratic-weighted Cohen's kappa for grader agreement, and nested cross-validation for tuning. Hypotheses and decision rules are defined once in code and **sealed by hash** before the test split is run.
+</details>
+
+---
+
+## ✨ Features
 
 | Capability | What it does |
 |---|---|
 | **Multimodal ingestion** | PDF, DOCX, Markdown and images parsed into typed blocks; tables, headings and figures preserved |
-| **Three-channel hybrid retrieval** | BM25 + dense embeddings + CLIP text-to-image, fused with RRF or weighted min-max |
-| **Channel attribution** | Every hit records which channel ranked it where — so you can see each channel's unique contribution |
+| **Structured vision extraction** | A local VLM turns charts, forms and screenshots into label-bound values, with Tesseract as a fast fallback |
+| **Three-channel hybrid retrieval** | BM25 + dense + CLIP text-to-image, fused with RRF or weighted min-max |
+| **Channel attribution** | See which channel found (or missed) each piece of evidence |
 | **Verifiable citations** | `[n]` markers are parsed and checked against the retrieved context |
-| **Three-layer guardrail** | Calibrated evidence gate → model-side abstention → post-hoc check for unsupported numbers/IDs |
-| **Failure taxonomy** | Every query labelled as a retrieval, vision, generation or guardrail failure |
-| **Chunking ablation** | Fixed vs semantic vs layout-aware, with a fragmentation-rate metric |
-| **Statistical rigour** | Bootstrap CIs, Wilson intervals, exact McNemar, Holm correction, Cohen's kappa |
+| **Three-layer guardrail** | Gate, model abstention, and post-check for unsupported numbers/IDs |
+| **15-label failure taxonomy** | Every query ends in exactly one root cause: retrieval, vision, generation or guardrail |
+| **Pre-registered evaluation** | Frozen split, sealed hypotheses, one test run, CI regression gate |
 | **Fully local** | Ollama + numpy index; ablations rebuild in seconds on a laptop |
+| **REST API + CLI** | `documind ask`, `documind ingest`, and a FastAPI `POST /chat` endpoint |
 
 ---
 
-## What changed from v1
-
-| v1 | v2 (this repo) |
-|---|---|
-| Text only; parsers flattened everything to a string | Typed blocks; tables/headings/figures preserved; scanned pages rendered for the VLM |
-| Elasticsearch + Docker required | In-process index (numpy + BM25); runs on a Windows laptop; ablations rebuild in seconds |
-| One chunker | `fixed`, `semantic`, `layout` compared head-to-head |
-| Answer "sources" = whatever was retrieved | Real citations: `[n]` markers parsed and verified against the context |
-| "No results" abstention that never fired (kNN always returns something) | Calibrated evidence gate + model-side abstention + post-hoc support check |
-| Recall@k at document level | Chunk-level, span-based relevance (plus doc-level for contrast), with CIs |
-| LangChain (deprecated `ChatOllama`) | Direct Ollama HTTP client; `num_ctx` set explicitly (Ollama silently truncates at its default) |
-| `requires-python >=3.14`, `.env.example` referenced but missing | `>=3.10`, `.env.example` included |
-
----
-
-## Quick start (Windows PowerShell)
+## 🚀 Quick start (Windows PowerShell)
 
 **Prerequisites:** Python 3.10+, [Ollama](https://ollama.com) with `qwen2.5:7b` and `qwen3.5:4b` pulled. Tesseract is optional.
 
@@ -166,91 +255,110 @@ python -m documind ask "What does the settings screenshot say the timeout is?" -
 python -m documind serve       # REST API: POST /chat
 ```
 
----
+<details>
+<summary><b>Reproduce the sealed evaluation</b></summary>
 
-## Reproducing the evaluation
-
-First run downloads MiniLM (~90 MB) and CLIP ViT-B-32 / LAION-2B (~600 MB) from Hugging Face.
-
-The protocol has a fixed order, and each step gates the next:
+First run downloads MiniLM (~90 MB) and CLIP ViT-B-32 / LAION-2B (~600 MB) from Hugging Face. The protocol has a fixed order, and each step gates the next:
 
 ```
 canary  ──►  lock-models  ──►  dev run  ──►  bench seal  ──►  ONE test run
 ```
 
-Prompt or parser fixes must land **before** `bench seal`. After the seal, a second test run makes
-`report build` refuse and fails CI.
-
 ```powershell
-# 1. Corpus + benchmark (deterministic)
-python -m documind eval make-corpus                     # 101 docs, 35 images, 200-query benchmark
+python -m documind eval make-corpus                     # deterministic synthetic corpus + benchmark
 python -m documind eval validate                        # every gold quote resolves to exactly one span
-
-# 2. Canary: first contact with real models (must pass before anything else)
 python -m documind canary --embedders real --vision vlm-structured --llm ollama --judge-model qwen2.5:7b --out canary
-
-# 3. Lock model revisions (needs the models already cached; see Troubleshooting)
-python -m documind lock-models
-
-# 4. Dev run: retrieval ablations, gate calibration, tuning
+python -m documind lock-models                          # pin model revisions (models must be cached)
 python -m documind eval ablate --vision ollama
 python -m documind eval calibrate-gate --vision ollama
-python -m documind eval run --embedders real --with-hard --vision vlm-structured --llm ollama --split dev --limit 20 --out reports\dev_real
-python -m documind eval run --embedders real --with-hard --vision vlm-structured --llm ollama --split dev --out reports\dev_real   # full, resumable
-
-# 5. Seal, check the gate, then run the test split exactly once
+python -m documind eval run --embedders real --with-hard --vision vlm-structured --llm ollama --split dev --out reports\dev_real
 python -m documind gate-check
 python -m documind eval run --embedders real --with-hard --vision vlm-structured --llm ollama --split test --out reports\test_real
 start reports\test_real\dashboard.html
 ```
 
-**Smoke test with no models at all** — verifies the pipeline; numbers are **not** meaningful and are stamped as such:
+**Smoke test with no models at all** (verifies the pipeline; numbers are stamped as not meaningful):
 
 ```powershell
 python -m documind eval ablate --embedder hash --clip stub --vision tesseract
 python -m documind eval run   --embedder hash --clip stub --vision tesseract --llm extractive
 ```
+</details>
 
 ---
 
-## Components in depth
+## ❓ FAQ
 
-### Visual retrieval
-Three channels: BM25 and dense embeddings over chunk text (image chunks contribute their document caption +
-VLM caption + OCR text), and CLIP text-to-pixels similarity over image chunks. Fusion is RRF by default, with
-min-max and per-channel weights available. Because every hit records which channel ranked it where, `eval`
-reports **recall of each channel alone, the fused list, the oracle union, and each channel's unique
-contribution — per query type**.
+**What is DocuMind?**
+An open-source, fully local multimodal RAG system. It answers questions over documents *and* images, cites its sources, abstains when evidence is weak, and labels every failure with a root cause.
 
-### Benchmark
-200 queries covering: factoid, exact-ID, table lookup, multi-document arithmetic, chart-only answers,
-screenshot-only answers, near-duplicate "current version" traps, genuinely ambiguous queries, and 20
-unanswerable queries (half are near-misses: the product exists, the attribute doesn't).
+**How does DocuMind reduce hallucinations?**
+With three layers: a calibrated evidence gate before generation, an instruction for the model to emit `INSUFFICIENT_EVIDENCE`, and a post-check that flags citations that do not exist and numbers or IDs that appear nowhere in the retrieved context. On the sealed test run it abstained on 8 of 8 unanswerable queries and answered 0 queries wrongly without supporting evidence.
 
-Relevance is defined as **character spans of the parsed document**, so one label set stays valid under every
-chunking strategy.
+**Can DocuMind read charts, screenshots and scanned forms?**
+Yes. A structured vision-language model (qwen3.5:4b) extracts label-bound values, binding 100% of labels to values on charts, forms and screenshots versus 34% for Tesseract OCR. CLIP additionally lets text queries retrieve raw image pixels.
 
-### Failure taxonomy
-Each query ends in exactly one label, assigned by a decision tree that follows the pipeline:
+**Does it work offline and without paid APIs?**
+Yes. After the one-time model download, everything runs locally through Ollama, with no API keys, no cloud services, no Docker and no Elasticsearch.
 
-| Stage | Labels |
-|---|---|
-| Retrieval | R1 – R5 |
-| Vision extraction | V1 |
-| Generation | G1 – G5 |
-| Guardrail | A1 – A2 |
+**What models does it use?**
+`qwen2.5:7b` for answering and judging, `qwen3.5:4b` for vision extraction, `all-MiniLM-L6-v2` for dense text embeddings, and `CLIP ViT-B-32 (LAION-2B)` for image retrieval. Model revisions are pinned in [`models.lock.json`](models.lock.json).
 
-Two extra counters matter most: *answered wrongly without the evidence* (the gate should have stopped it) and
-*failed safely by abstaining*. Full definitions in [`EVAL.md`](EVAL.md).
+**How is it better than a basic vector-search RAG?**
+It uses three retrieval channels instead of one, verifies citations, refuses weak-evidence questions, and ships an evaluation harness that tells you *why* an answer failed. Where it is *not* better yet: answer generation is the bottleneck at 69.2% accuracy, and a 7B model on a laptop is slow.
 
-### Chunking ablation
-Reports chunk recall, doc-level recall (to show what coarse metrics hide), and a **fragmentation rate**: the
-share of gold evidence that no single chunk contains intact.
+**Is the benchmark real-world data?**
+No. The corpus and queries are synthetic and written by the same author, so the results show how the pipeline behaves under controlled conditions, not general real-world accuracy. Treat the numbers as evidence about the *method*, and run your own documents through it.
 
-### Guardrail
-1. **Logistic evidence gate** over embedder-independent signals — fit on the dev split, reported on the held-out test split.
-2. **Model-side abstention** — the LLM is instructed to emit `INSUFFICIENT_EVIDENCE`.
-3. **Post-check** — flags numbers and IDs in the answer that appear nowhere in the context (`--strict` turns that into abstention).
+**What is the failure taxonomy?**
+A decision tree that assigns every query exactly one label, following the pipeline: retrieval (R1-R5), vision extraction (V1), generation (G1-G5), guardrail (A1-A2). See [`EVAL.md`](EVAL.md).
+
+**Can I use it on my own documents?**
+Yes: `python -m documind ingest .\my_docs`, then `python -m documind ask "..."`.
+
+---
+
+## 🧪 What went wrong along the way
+
+Real engineering notes from building this, because the failures are the useful part:
+
+- **Cold-start VLM:** the first canary failed its timing check because the vision model took **73.2 s** on a cold load (limit 60 s). Warming the model brought it to **15.3 s** and the canary passed **without loosening the limit**.
+- **Fusion hurt:** in an early 20-query dev run, BM25 and dense each found the right chunk every time, but the fused list only 55%. Pre-registered hypothesis H2 then **failed** on the larger dev set, which is why the shipped retriever uses weighted min-max fusion instead of uniform RRF.
+- **Wrong model locked:** `lock-models` kept failing because it tried to pin a CLIP model the real runs never download; it now pins the actual open_clip LAION weights.
+- **LLM judge not trusted:** kappa 0.47 failed to clear the pre-registered 0.6 bar, so headline accuracy comes from a rule-based grader validated against human grades (kappa 0.93).
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Raise answer accuracy (currently 69.2%): better answer prompts, a stronger answerer model, answer-side chunk ordering
+- [ ] Re-test table lookup (weakest type, n=8) with a larger query set
+- [ ] A real-world (non-synthetic) evaluation corpus
+- [ ] Faster inference path for CPU-only laptops
+- [ ] Web UI for upload, ask and citation inspection
+
+Ideas and pull requests are welcome; see below.
+
+## 🤝 Contributing
+
+1. Fork the repo and create a branch.
+2. Run `python -m pytest -q` (161 tests should pass).
+3. If you change retrieval or prompts, run the dev evaluation and include the dashboard in your pull request. The sealed test split is read-only.
+
+## ⭐ Support
+
+If DocuMind helped you or taught you something about evaluating RAG honestly, **a star on GitHub helps other people find it.**
+
+## 📚 Cite this project
+
+```bibtex
+@software{nagar_documind_2026,
+  author  = {Nagar, Akash},
+  title   = {DocuMind-Intelligent-Retrieval-System: Multimodal RAG with Systematic Failure Analysis},
+  year    = {2026},
+  url     = {https://github.com/techakash32/DocuMind-Intelligent-Retrieval-System}
+}
+```
 
 ---
 
@@ -273,38 +381,16 @@ python scripts/rehearse_protocol.py
 
 ## Verification status
 
-**Verified in development** — 161 tests, including a 35-assertion protocol rehearsal, plus end-to-end runs:
+**Verified in development:** 161 tests, including a 35-assertion protocol rehearsal, plus end-to-end runs on real models:
 
 - parsers (Markdown / DOCX / PDF incl. figure + caption extraction), all three chunkers, span-coverage semantics
 - BM25, fusion, index save/load, gate fitting, metrics, bootstrap CIs
 - **one test per taxonomy label** on a controlled index
 - the Ollama client against a fake HTTP server (payload shape, image attachment, `think` retry, `<think>` stripping)
-- deterministic benchmark generation; all 200 gold quotes resolve uniquely; visual answers are absent from their evidence document's text
-- the complete CLI flow with offline stand-in models and real Tesseract OCR
+- deterministic benchmark generation; every gold quote resolves uniquely
+- a real-model canary and the sealed single-pass test run
 
-### Real-model canary: passed
-
-The canary was run against the real models on a Windows laptop (`qwen2.5:7b` split 58% CPU / 42% GPU):
-MiniLM-L6-v2, CLIP ViT-B-32 (LAION-2B), `qwen3.5:4b` as the VLM, and `qwen2.5:7b` as the answering LLM and judge.
-
-| Check | Result | Time (warm) |
-|---|---|---|
-| `text_embedder_dim` | ok, dim 384 | 0.08 s |
-| `clip_unit_norm_and_dim` | ok | < 0.01 s |
-| `clip_color_binding` | ok | < 0.01 s |
-| `fusion_total_order` | ok | < 0.01 s |
-| `vlm_json_extraction` | ok, parsed on attempt 1 | 15.3 s |
-| `llm_citation_format` | ok, cited `[3]` | 18.6 s |
-| `determinism_repeat` | ok, identical on repeat (temperature 0, fixed seed) | < 0.01 s |
-| `report_build_smoke` | ok, 5 real traces → analysis → judge sampler → report, no placeholders | 10.8 s |
-| `judge_labels` | ok, labels valid | 13.6 s |
-| `stage_timing` | ok | — |
-| `canary_queries_info` | 2/5 canary queries behaved as expected (informational, not a gate) | — |
-
-The first attempt **failed `stage_timing`**: the VLM took 73.2 s on a cold load,
-above the 60 s/image limit. Warming the model brought it to 15.3 s and the canary passed without loosening
-any limit. This is the guard working as designed: a cold model would otherwise show up as a ~4× slowdown
-across the whole dev run.
+Results from stand-in models (`docs/sample_smoke_report/`, `results/measured_offline/`) are labelled as such and are not retrieval-quality claims.
 
 ---
 
@@ -358,3 +444,5 @@ EVAL.md  PHASE2.md  PHASE3.md  PHASE4.md  PHASE5.md
 ## License note
 
 PyMuPDF is AGPL-3.0. Swap `parse_pdf` for a permissively licensed parser if that matters for your use.
+
+<sub>**Keywords:** multimodal RAG, retrieval-augmented generation, hybrid search, BM25, dense retrieval, CLIP, reciprocal rank fusion, vision-language model, chart understanding, document question answering, hallucination guardrail, abstention, citation verification, RAG evaluation, failure analysis, local LLM, Ollama, Qwen, open source.</sub>

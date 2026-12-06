@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use DocuMind, please cite it as below."
+title: "DocuMind-Intelligent-Retrieval-System: Multimodal RAG with Systematic Failure Analysis"
+type: software
+authors:
+  - family-names: Nagar
+    given-names: Akash
+repository-code: "https://github.com/techakash32/DocuMind-Intelligent-Retrieval-System"
+abstract: "An open-source, fully local multimodal retrieval-augmented generation system with hybrid BM25, dense and CLIP retrieval, verified citations, a three-layer abstention guardrail, and a pre-registered evaluation harness with a 15-label failure taxonomy."
+keywords: [rag, multimodal-rag, retrieval-augmented-generation, hybrid-search, clip, ollama, llm-evaluation, hallucination, citations]
+date-released: 2026-12-06
