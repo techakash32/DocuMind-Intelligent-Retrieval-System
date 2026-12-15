@@ -46,6 +46,22 @@ It runs **entirely on your own machine** with [Ollama](https://ollama.com), with
 
 ---
 
+## 🖥️ Web UI
+
+A React (Vite) frontend lives in [`frontend/`](frontend): a product landing page at `/` and a workspace at `/app` (Overview, Documents, DocuMind AI chat, Settings). The chat page calls the FastAPI `POST /chat` endpoint and shows the answer, its `[n]` citations, abstentions and warnings. If the backend is unreachable it falls back to a clearly labelled demo answer.
+
+```bash
+# terminal 1: backend (after `documind ingest <folder>`)
+documind serve                      # http://127.0.0.1:8000
+
+# terminal 2: frontend
+cd frontend
+npm install
+npm run dev                         # http://localhost:5173  (proxies /api -> :8000)
+```
+
+For a separately hosted frontend, build with `VITE_API_URL=https://your-backend npm run build` and start the backend with `DOCUMIND_CORS_ORIGINS=https://your-frontend`. If the server sets `API_KEY`, enter it under Settings in the UI.
+
 ## 📊 Results (sealed, single held-out test run)
 
 The evaluation was **pre-registered and sealed (2026-12-04 08:45 UTC) before the test split was touched**, and the test split was run **exactly once** ([`bench/test_runs.jsonl`](bench/test_runs.jsonl)). Full verdicts, provenance and cost: [PORTFOLIO.md](PORTFOLIO.md). The corpus and queries are synthetic and written by the same author.

@@ -1,15 +1,23 @@
 """FastAPI service. Auth is enforced when API_KEY is set (constant-time compare)."""
 from __future__ import annotations
 
+import os
 import secrets
 from functools import lru_cache
 
 from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from documind.config import get_settings
 
 app = FastAPI(title="DocuMind", version="0.2.0")
+
+# Opt-in CORS for a separately hosted frontend, e.g. DOCUMIND_CORS_ORIGINS="https://app.example.com".
+# Unset (the default) adds nothing; the Vite dev server uses a proxy and does not need it.
+_origins = [o.strip() for o in os.environ.get("DOCUMIND_CORS_ORIGINS", "").split(",") if o.strip()]
+if _origins:
+    app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-API-Key"])
 
 
 class ChatRequest(BaseModel):
