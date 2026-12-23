@@ -124,7 +124,7 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--lav); padd
 .section { position: relative; z-index: 1; padding: 90px max(24px, 9.1vw); border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.4); }
 .h2 { margin: 0 0 40px; font-family: var(--display); font-weight: 700; font-size: clamp(36px, 4.4vw, 64px); letter-spacing: -0.045em; line-height: 1; color: #17224a; }
 .h2.sm { font-size: 31px; letter-spacing: -0.035em; margin: 10px 0 18px; font-weight: 600; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .step { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: 0 10px 30px -22px rgba(70, 70, 150, 0.4); }
 .step-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
 .step h3 { margin: 0 0 10px; font-family: var(--display); font-size: 24px; letter-spacing: -0.03em; }
@@ -300,3 +300,7 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--lav); padd
 @media (prefers-reduced-motion: reduce) { .bar.indeterminate i { animation: none; width: 100%; } }
 
 .tag-warn { margin-left: 4px; font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 6px; background: #fbf5e8; color: #7a5a1c; border: 1px solid #eadfc8; }
+
+.cta-step { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: linear-gradient(150deg, #eeeffd, #e4e8fb); border-color: var(--lav-2); }
+.cta-step strong { font-family: var(--display); font-size: 26px; letter-spacing: -0.03em; line-height: 1.1; }
+.cta-step .btn { height: 50px; font-size: 15px; }

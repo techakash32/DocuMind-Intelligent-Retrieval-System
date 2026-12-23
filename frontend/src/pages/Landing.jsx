@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Sparkles, Send, Search, Layers, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkles, Send, UploadCloud, FileText, Boxes, Database, GitMerge, ListChecks, ShieldCheck } from "lucide-react";
 import Logo from "../components/Logo.jsx";
 
 const BARS = Array.from({ length: 22 }, (_, i) => 18 + Math.round(Math.abs(Math.sin(i * 0.9) * 34 + Math.cos(i * 0.37) * 10)));
@@ -136,9 +136,13 @@ export default function Landing() {
         <h2 className="h2">From raw files to cited answers.</h2>
         <div className="steps">
           {[
-            [Layers, "01", "Ingest anything", "PDFs, DOCX, Markdown, plus charts and screenshots, are parsed, chunked and indexed on your own machine."],
-            [Search, "02", "Retrieve with three channels", "BM25 keywords, dense embeddings and CLIP image search are fused, with per-hit attribution of where each result came from."],
-            [ShieldCheck, "03", "Answer with proof", "Every claim carries a verified [n] citation, and DocuMind abstains when the evidence is too weak to answer."],
+            [UploadCloud, "01", "Upload documents", "PDFs, Word files, Markdown and images go in through the workspace."],
+            [FileText, "02", "Document processing", "Text is extracted with page context intact. Scans and photos are read with OCR or a vision model."],
+            [Boxes, "03", "Chunking + embeddings", "Content becomes retrievable, meaning-rich units."],
+            [Database, "04", "Hybrid index", "One index supports both lexical and vector paths."],
+            [GitMerge, "05", "Hybrid retrieval", "BM25 + vector search feed rank fusion."],
+            [ListChecks, "06", "Context assembly", "Relevant passages become grounded context."],
+            [ShieldCheck, "07", "Grounded answer", "The model answers from that context with verified [n] citations, or abstains when the evidence is weak."],
           ].map(([Icon, n, t, d]) => (
             <article className="step" key={n}>
               <div className="step-top">
@@ -151,6 +155,12 @@ export default function Landing() {
               <p>{d}</p>
             </article>
           ))}
+          <Link to="/app" className="step cta-step">
+            <strong>Try it on your own files</strong>
+            <span className="btn primary">
+              Open the workspace <ArrowUpRight size={16} />
+            </span>
+          </Link>
         </div>
       </section>
 
