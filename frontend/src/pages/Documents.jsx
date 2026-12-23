@@ -60,6 +60,7 @@ export default function Documents() {
     reload();
   }
 
+  const unreadable = docs.filter((d) => d.readable === false && !indexing);
   const ready = connected && !indexing && lib?.index && docs.length > 0;
 
   return (
@@ -152,6 +153,15 @@ export default function Documents() {
             <span>Index is up to date ({plural(lib.index?.chunks ?? 0, "chunk")}).</span>
           </div>
         )}
+        {unreadable.length > 0 && (
+          <div className="notice warn" role="alert">
+            <AlertTriangle size={16} />
+            <span>
+              No readable text was found in {unreadable.map((d) => d.name).join(", ")}, so {unreadable.length > 1 ? "they" : "it"} can't answer questions. Scanned files and photos need OCR: start an Ollama
+              vision model (<code>documind doctor</code> shows which) or install Tesseract, restart <code>documind serve</code>, then remove and upload the file again.
+            </span>
+          </div>
+        )}
         {replacing && (
           <div className="notice warn">
             <AlertTriangle size={16} />
@@ -193,6 +203,7 @@ export default function Documents() {
                         <FileText size={15} />
                       </span>
                       {d.name}
+                      {connected && d.readable === false && !indexing && <span className="tag-warn">no text found</span>}
                     </span>
                   </td>
                   <td className="mono">{d.kind}</td>

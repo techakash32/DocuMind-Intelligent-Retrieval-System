@@ -16,7 +16,7 @@ function withMarkers(text) {
 
 export default function Answer({ data, compact = false }) {
   const seconds = data.timings?.generate_s ?? data.wallSeconds;
-  const label = data.abstained ? "ABSTAINED" : "GROUNDED ANSWER";
+  const label = data.smalltalk ? "DOCUMIND" : data.abstained ? "ABSTAINED" : "GROUNDED ANSWER";
   return (
     <div className="answer">
       <span className={`answer-icon ${data.abstained ? "warn" : ""}`}>

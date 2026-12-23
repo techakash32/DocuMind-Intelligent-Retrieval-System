@@ -25,7 +25,7 @@ MAX_BYTES = int(os.environ.get("DOCUMIND_MAX_UPLOAD_MB", "25")) * 1024 * 1024
 _INDEX_FILES = ("chunks.jsonl", "docs.json", "text_vecs.npy", "clip_vecs.npy", "meta.json")
 
 _lock = threading.Lock()
-_job: dict = {"state": "idle", "message": "", "started": None, "finished": None}
+_job: dict = {"state": "idle", "message": "", "started": None, "finished": None, "vision": None}
 
 
 def upload_dir() -> Path:
@@ -51,17 +51,43 @@ def _meta() -> dict | None:
         return None
 
 
-def _chunk_counts() -> dict[str, int]:
+def _chunk_counts() -> dict[str, tuple[int, bool]]:
+    """doc_id -> (chunk count, has readable text). An image chunk with no caption and no OCR carries only its filename."""
     p = Path(get_settings().index_dir) / "chunks.jsonl"
-    counts: dict[str, int] = {}
+    counts: dict[str, tuple[int, bool]] = {}
     try:
         with p.open(encoding="utf-8") as f:
             for line in f:
-                doc = json.loads(line).get("doc_id")
-                counts[doc] = counts.get(doc, 0) + 1
+                c = json.loads(line)
+                n, ok = counts.get(c.get("doc_id"), (0, False))
+                m = c.get("meta") or {}
+                readable = c.get("modality") != "image" or bool(m.get("caption") or m.get("ocr"))
+                counts[c.get("doc_id")] = (n + 1, ok or readable)
     except (OSError, ValueError):
         pass
     return counts
+
+
+def _vision_kind(s) -> str:
+    """DOCUMIND_UPLOAD_VISION = auto (default) | ollama | tesseract | none.
+    auto: an installed Ollama vision model first, then Tesseract OCR, else none."""
+    kind = os.environ.get("DOCUMIND_UPLOAD_VISION", "auto").lower()
+    if kind != "auto":
+        return kind
+    try:
+        from documind.llm import OllamaClient
+
+        if s.vision_model in OllamaClient(s.ollama_host).list_models():
+            return "ollama"
+    except Exception:  # noqa: BLE001  (Ollama not running)
+        pass
+    try:
+        import pytesseract
+
+        pytesseract.get_tesseract_version()
+        return "tesseract"
+    except Exception:  # noqa: BLE001  (package or binary missing)
+        return "none"
 
 
 def list_documents() -> list[dict]:
@@ -70,7 +96,8 @@ def list_documents() -> list[dict]:
     for p in sorted(upload_dir().iterdir()):
         if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS:
             st = p.stat()
-            out.append({"name": p.name, "kind": p.suffix.lstrip(".").upper(), "size": st.st_size, "modified": int(st.st_mtime), "chunks": counts.get(p.name)})
+            n, readable = counts.get(p.name, (None, True))
+            out.append({"name": p.name, "kind": p.suffix.lstrip(".").upper(), "size": st.st_size, "modified": int(st.st_mtime), "chunks": n, "readable": readable})
     return out
 
 
@@ -121,7 +148,8 @@ def _run(on_done: Callable[[], None]) -> None:
         old = _meta() or {}
         text_kind = old.get("text_kind", os.environ.get("DOCUMIND_UPLOAD_TEXT", "st"))  # st | hash (hash needs no model download)
         clip_kind = old.get("clip_kind", os.environ.get("DOCUMIND_UPLOAD_CLIP", "clip"))
-        vision_kind = os.environ.get("DOCUMIND_UPLOAD_VISION", "none")  # ollama | tesseract | none
+        vision_kind = _vision_kind(s)
+        _job["vision"] = vision_kind
         idx.mkdir(parents=True, exist_ok=True)
         vb = _vision_backend(vision_kind, s)
         if vision_kind != "none":

@@ -45,3 +45,40 @@ def test_upload_index_list_delete(tmp_path, monkeypatch):
     assert c.delete("/documents/policy.md").status_code == 200
     d = wait()
     assert d["documents"] == [] and d["index"] is None
+
+
+def test_smalltalk_only_matches_whole_messages():
+    from documind import smalltalk
+
+    for msg in ("hii", "Hello!", "heyyyy", "thanks", "what can you do", "Good morning"):
+        assert smalltalk.reply(msg, True), msg
+    assert "Upload a document" in smalltalk.reply("hello", False)
+    for msg in ("hello, what are the growth engineer requirements", "what is growth engineer requirements", "summarise the policy"):
+        assert smalltalk.reply(msg, True) is None, msg
+
+
+def test_chat_small_talk_and_unreadable_image(tmp_path, monkeypatch):
+    from PIL import Image
+
+    monkeypatch.setenv("INDEX_DIR", str(tmp_path / "index"))
+    monkeypatch.setenv("DOCUMIND_UPLOAD_DIR", str(tmp_path / "uploads"))
+    monkeypatch.setenv("DOCUMIND_UPLOAD_TEXT", "hash")
+    monkeypatch.setenv("DOCUMIND_UPLOAD_CLIP", "none")
+    monkeypatch.setenv("DOCUMIND_UPLOAD_VISION", "none")
+    monkeypatch.delenv("API_KEY", raising=False)
+    from documind.api import app
+
+    c = TestClient(app)
+    r = c.post("/chat", json={"question": "hii"}).json()
+    assert r["smalltalk"] is True and r["abstained"] is False and "Upload a document" in r["answer"]
+
+    img = tmp_path / "photo.jpg"
+    Image.new("RGB", (64, 64), "white").save(img)
+    assert c.post("/upload", files=[("files", ("photo.jpg", img.read_bytes()))]).status_code == 202
+    for _ in range(100):
+        d = c.get("/documents").json()
+        if d["job"]["state"] != "running":
+            break
+        time.sleep(0.1)
+    assert d["documents"][0]["readable"] is False  # no OCR configured: only the filename was indexed
+    assert "Ask me anything" in c.post("/chat", json={"question": "hello"}).json()["answer"]

@@ -298,3 +298,5 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--lav); padd
 .icon-btn:disabled { opacity: 0.35; cursor: default; }
 .empty-note { margin: 22px 0 6px; }
 @media (prefers-reduced-motion: reduce) { .bar.indeterminate i { animation: none; width: 100%; } }
+
+.tag-warn { margin-left: 4px; font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 6px; background: #fbf5e8; color: #7a5a1c; border: 1px solid #eadfc8; }

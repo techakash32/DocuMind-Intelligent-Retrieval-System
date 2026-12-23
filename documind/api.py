@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import os
 import secrets
+from pathlib import Path
 from functools import lru_cache
 
 from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from documind import uploads
+from documind import smalltalk, uploads
 from documind.config import get_settings
 
 app = FastAPI(title="DocuMind", version="0.2.0")
@@ -47,6 +48,11 @@ def health():
 
 @app.post("/chat", dependencies=[Depends(_auth)])
 def chat(req: ChatRequest):
+    has_docs = (Path(get_settings().index_dir) / "meta.json").exists()
+    talk = smalltalk.reply(req.question, has_docs)
+    if talk is not None:
+        return {"question": req.question, "answer": talk, "abstained": False, "abstain_reason": "", "citations": [], "context_ids": [],
+                "warnings": [], "gate_score": None, "timings": {}, "smalltalk": True}
     if uploads.busy() and not _dm.cache_info().currsize:
         raise HTTPException(status_code=503, detail="The index is being rebuilt. Try again in a moment.")
     try:
