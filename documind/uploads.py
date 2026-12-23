@@ -1,0 +1,143 @@
+"""Document library behind the web UI.
+
+Files uploaded through the API live in one folder (DOCUMIND_UPLOAD_DIR, default data/uploads). After every
+change the whole folder is re-indexed in a background thread into the normal index directory, and the API
+drops its cached pipeline so the next /chat call answers from the new index.
+
+Note: this folder is the *managed library*. Re-indexing replaces whatever index was there before, including
+one built from another folder with `documind ingest`; `status()["managed"]` tells the UI when that is the case.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import threading
+import time
+from pathlib import Path
+from typing import Callable
+
+from documind.config import get_settings
+from documind.ingest.parsers import SUPPORTED_EXTS
+
+MAX_BYTES = int(os.environ.get("DOCUMIND_MAX_UPLOAD_MB", "25")) * 1024 * 1024
+_INDEX_FILES = ("chunks.jsonl", "docs.json", "text_vecs.npy", "clip_vecs.npy", "meta.json")
+
+_lock = threading.Lock()
+_job: dict = {"state": "idle", "message": "", "started": None, "finished": None}
+
+
+def upload_dir() -> Path:
+    d = Path(os.environ.get("DOCUMIND_UPLOAD_DIR", "data/uploads"))
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def safe_name(name: str) -> str:
+    """Strip any path, replace odd characters, and allow only formats the parsers understand."""
+    base = Path((name or "").replace("\\", "/")).name
+    base = re.sub(r"[^\w.\- ]", "_", base).strip(" .")
+    if not base or Path(base).suffix.lower() not in SUPPORTED_EXTS:
+        raise ValueError(f"unsupported file type: {name!r}. Allowed: {', '.join(sorted(SUPPORTED_EXTS))}")
+    return base
+
+
+def _meta() -> dict | None:
+    p = Path(get_settings().index_dir) / "meta.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _chunk_counts() -> dict[str, int]:
+    p = Path(get_settings().index_dir) / "chunks.jsonl"
+    counts: dict[str, int] = {}
+    try:
+        with p.open(encoding="utf-8") as f:
+            for line in f:
+                doc = json.loads(line).get("doc_id")
+                counts[doc] = counts.get(doc, 0) + 1
+    except (OSError, ValueError):
+        pass
+    return counts
+
+
+def list_documents() -> list[dict]:
+    counts = _chunk_counts()
+    out = []
+    for p in sorted(upload_dir().iterdir()):
+        if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS:
+            st = p.stat()
+            out.append({"name": p.name, "kind": p.suffix.lstrip(".").upper(), "size": st.st_size, "modified": int(st.st_mtime), "chunks": counts.get(p.name)})
+    return out
+
+
+def status() -> dict:
+    meta = _meta()
+    managed = bool(meta) and Path(meta.get("source", "")).resolve() == upload_dir().resolve()
+    return {
+        "job": dict(_job),
+        "index": None if not meta else {"chunks": meta.get("n_chunks"), "images": meta.get("n_images"), "source": meta.get("source"), "managed": managed},
+        "max_upload_mb": MAX_BYTES // (1024 * 1024),
+        "allowed": sorted(SUPPORTED_EXTS),
+    }
+
+
+def busy() -> bool:
+    return _job["state"] == "running"
+
+
+def start_reindex(on_done: Callable[[], None]) -> bool:
+    """Start a background rebuild. Returns False if one is already running."""
+    if not _lock.acquire(blocking=False):
+        return False
+    _job.update(state="running", message="Reading documents…", started=time.time(), finished=None)
+    threading.Thread(target=_run, args=(on_done,), daemon=True).start()
+    return True
+
+
+def _clear_index(idx: Path) -> None:
+    for f in _INDEX_FILES:
+        (idx / f).unlink(missing_ok=True)
+    shutil.rmtree(idx / "images", ignore_errors=True)
+
+
+def _run(on_done: Callable[[], None]) -> None:
+    try:
+        s = get_settings()
+        idx = Path(s.index_dir)
+        src = upload_dir()
+        if not any(p.is_file() and p.suffix.lower() in SUPPORTED_EXTS for p in src.iterdir()):
+            _clear_index(idx)
+            _job.update(state="done", message="Library is empty.")
+            return
+
+        from documind.cli import _vision_backend
+        from documind.ingest.pipeline import ingest_path
+        from documind.ingest.vision import CachedVision
+
+        old = _meta() or {}
+        text_kind = old.get("text_kind", os.environ.get("DOCUMIND_UPLOAD_TEXT", "st"))  # st | hash (hash needs no model download)
+        clip_kind = old.get("clip_kind", os.environ.get("DOCUMIND_UPLOAD_CLIP", "clip"))
+        vision_kind = os.environ.get("DOCUMIND_UPLOAD_VISION", "none")  # ollama | tesseract | none
+        idx.mkdir(parents=True, exist_ok=True)
+        vb = _vision_backend(vision_kind, s)
+        if vision_kind != "none":
+            vb = CachedVision(vb, idx / "vision_cache.json")
+        shutil.rmtree(idx / "images", ignore_errors=True)
+
+        def log(msg: str) -> None:
+            _job["message"] = str(msg)
+
+        ingest_path(src, idx, "layout", text_kind, s.embedding_model, clip_kind, s.clip_model, vb, log=log)
+        _job.update(state="done", message="Index updated.")
+    except (Exception, SystemExit) as e:  # noqa: BLE001  (ingest_path signals "nothing to index" with SystemExit)
+        _job.update(state="error", message=str(e) or e.__class__.__name__)
+    finally:
+        _job["finished"] = time.time()
+        try:
+            on_done()
+        finally:
+            _lock.release()

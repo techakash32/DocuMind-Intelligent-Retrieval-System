@@ -98,6 +98,87 @@ export async function ask(question) {
   return { ...body, wallSeconds: wall };
 }
 
+async function apiError(r, fallback) {
+  try {
+    const j = await r.json();
+    const d = j.detail;
+    if (typeof d === "string") return d;
+    if (d?.rejected?.length) return d.rejected.map((x) => `${x.file}: ${x.reason}`).join("\n");
+    if (d?.message) return d.message;
+  } catch {
+    /* non-JSON body */
+  }
+  return r.status === 401 ? "The backend rejected the API key. Check Settings." : fallback;
+}
+
+/** GET /documents: uploaded files, index status and the background re-index job. */
+export async function getLibrary() {
+  const s = getSettings();
+  const r = await fetch(`${s.apiUrl}/documents`, { headers: headers(s) });
+  if (!r.ok) throw new Error(await apiError(r, `Could not load documents (${r.status}).`));
+  return r.json();
+}
+
+/** POST /upload with progress (fetch cannot report upload progress, XHR can). Resolves {saved, rejected}. */
+export function uploadFiles(files, onProgress) {
+  const s = getSettings();
+  return new Promise((resolve, reject) => {
+    const form = new FormData();
+    for (const f of files) form.append("files", f);
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${s.apiUrl}/upload`);
+    if (s.apiKey) xhr.setRequestHeader("X-API-Key", s.apiKey);
+    xhr.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
+    xhr.onerror = () => reject(new Error("Could not reach the DocuMind backend."));
+    xhr.onload = () => {
+      let body = {};
+      try {
+        body = JSON.parse(xhr.responseText);
+      } catch {
+        /* keep empty */
+      }
+      if (xhr.status >= 200 && xhr.status < 300) return resolve(body);
+      const d = body.detail;
+      let msg = typeof d === "string" ? d : d?.rejected?.map((x) => `${x.file}: ${x.reason}`).join("\n") || `Upload failed (${xhr.status}).`;
+      if (xhr.status === 401) msg = "The backend rejected the API key. Check Settings.";
+      reject(new Error(msg));
+    };
+    xhr.send(form);
+  });
+}
+
+export async function deleteDocument(name) {
+  const s = getSettings();
+  const r = await fetch(`${s.apiUrl}/documents/${encodeURIComponent(name)}`, { method: "DELETE", headers: headers(s) });
+  if (!r.ok) throw new Error(await apiError(r, `Could not delete ${name}.`));
+}
+
+/** Library state, refreshed every few seconds (fast while the index is rebuilding). */
+export function useLibrary(connected) {
+  const [lib, setLib] = useState(null);
+  const [error, setError] = useState("");
+  const reload = useCallback(async () => {
+    if (!connected) return;
+    try {
+      setLib(await getLibrary());
+      setError("");
+    } catch (e) {
+      setError(e.message);
+    }
+  }, [connected]);
+  useEffect(() => {
+    if (!connected) {
+      setLib(null);
+      return undefined;
+    }
+    reload();
+    const running = lib?.job?.state === "running";
+    const id = setInterval(reload, running ? 1500 : 15000);
+    return () => clearInterval(id);
+  }, [connected, reload, lib?.job?.state]);
+  return { lib, error, reload };
+}
+
 /** Polls /health. status: "checking" | "connected" | "demo". */
 export function useBackend(intervalMs = 15000) {
   const [status, setStatus] = useState("checking");

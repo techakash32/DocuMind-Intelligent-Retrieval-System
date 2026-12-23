@@ -5,10 +5,11 @@ import os
 import secrets
 from functools import lru_cache
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from documind import uploads
 from documind.config import get_settings
 
 app = FastAPI(title="DocuMind", version="0.2.0")
@@ -17,7 +18,7 @@ app = FastAPI(title="DocuMind", version="0.2.0")
 # Unset (the default) adds nothing; the Vite dev server uses a proxy and does not need it.
 _origins = [o.strip() for o in os.environ.get("DOCUMIND_CORS_ORIGINS", "").split(",") if o.strip()]
 if _origins:
-    app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-API-Key"])
+    app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "X-API-Key"])
 
 
 class ChatRequest(BaseModel):
@@ -46,6 +47,8 @@ def health():
 
 @app.post("/chat", dependencies=[Depends(_auth)])
 def chat(req: ChatRequest):
+    if uploads.busy() and not _dm.cache_info().currsize:
+        raise HTTPException(status_code=503, detail="The index is being rebuilt. Try again in a moment.")
     try:
         dm = _dm()
     except FileNotFoundError as e:
@@ -55,3 +58,61 @@ def chat(req: ChatRequest):
     if req.trace:
         body["trace"] = {"features": res.features, "hits": [{"chunk": h.chunk.chunk_id, "score": h.score, "channel_ranks": h.channel_ranks} for h in res.hits[: req.k]]}
     return body
+
+
+# ------------------------------------------------------------------ document library (web UI)
+@app.get("/documents", dependencies=[Depends(_auth)])
+def documents():
+    """Uploaded files, plus the index status and the state of the background re-index job."""
+    return {"documents": uploads.list_documents(), **uploads.status()}
+
+
+@app.post("/upload", dependencies=[Depends(_auth)], status_code=202)
+async def upload(files: list[UploadFile] = File(...)):
+    """Save one or more files into the library and re-index in the background (poll GET /documents)."""
+    if uploads.busy():
+        raise HTTPException(status_code=409, detail="An index update is already running. Wait for it to finish.")
+    saved, rejected = [], []
+    dest = uploads.upload_dir()
+    for f in files:
+        try:
+            name = uploads.safe_name(f.filename or "")
+        except ValueError as e:
+            rejected.append({"file": f.filename, "reason": str(e)})
+            continue
+        tmp = dest / (name + ".part")
+        size = 0
+        try:
+            with tmp.open("wb") as out:
+                while chunk := await f.read(1024 * 1024):
+                    size += len(chunk)
+                    if size > uploads.MAX_BYTES:
+                        raise ValueError(f"larger than {uploads.MAX_BYTES // (1024 * 1024)} MB")
+                    out.write(chunk)
+            if size == 0:
+                raise ValueError("file is empty")
+            tmp.replace(dest / name)
+            saved.append(name)
+        except ValueError as e:
+            tmp.unlink(missing_ok=True)
+            rejected.append({"file": f.filename, "reason": str(e)})
+    if saved and not uploads.start_reindex(_dm.cache_clear):
+        raise HTTPException(status_code=409, detail="An index update is already running. Wait for it to finish.")
+    if not saved:
+        raise HTTPException(status_code=400, detail={"message": "no files accepted", "rejected": rejected})
+    return {"saved": saved, "rejected": rejected}
+
+
+@app.delete("/documents/{name}", dependencies=[Depends(_auth)])
+def delete_document(name: str):
+    if uploads.busy():
+        raise HTTPException(status_code=409, detail="An index update is already running. Wait for it to finish.")
+    try:
+        path = uploads.upload_dir() / uploads.safe_name(name)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="no such document")
+    path.unlink()
+    uploads.start_reindex(_dm.cache_clear)
+    return {"deleted": path.name}

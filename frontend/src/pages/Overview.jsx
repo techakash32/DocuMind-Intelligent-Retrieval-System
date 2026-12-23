@@ -5,7 +5,7 @@ import Answer from "../components/Answer.jsx";
 import { demoAnswer, getStats, SAMPLE_DOCS } from "../lib/api.js";
 
 export default function Overview() {
-  const { status } = useOutletContext();
+  const { status, library } = useOutletContext();
   const nav = useNavigate();
   const [q, setQ] = useState("");
   const stats = getStats();
@@ -13,9 +13,15 @@ export default function Overview() {
   const hasUsage = stats.questions > 0;
   const avg = hasUsage ? (stats.totalSeconds / stats.questions).toFixed(1) : "1.2";
 
+  const real = live && library.lib;
   const cards = [
-    ["DOCUMENTS", "12", "demo / sample library", FileText],
-    ["INDEXED CHUNKS", SAMPLE_DOCS.reduce((a, d) => a + d.chunks, 0).toLocaleString(), "demo / hybrid-ready", Layers],
+    ["DOCUMENTS", real ? String(library.lib.documents.length) : "12", real ? "uploaded library" : "demo / sample library", FileText],
+    [
+      "INDEXED CHUNKS",
+      real ? (library.lib.index?.chunks ?? 0).toLocaleString() : SAMPLE_DOCS.reduce((a, d) => a + d.chunks, 0).toLocaleString(),
+      real ? "live index" : "demo / hybrid-ready",
+      Layers,
+    ],
     ["QUESTIONS ANSWERED", hasUsage ? stats.questions.toLocaleString() : "1,284", hasUsage ? "this browser" : "demo activity", MessageCircle],
     ["AVG. RESPONSE", `${avg}s`, hasUsage ? "measured end to end" : "retrieval + generation", Zap],
     ["RETRIEVAL ACCURACY", "94%", "sample benchmark", BarChart3],

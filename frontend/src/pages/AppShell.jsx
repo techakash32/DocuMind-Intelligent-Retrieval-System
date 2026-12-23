@@ -1,7 +1,7 @@
 import { NavLink, Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { LayoutGrid, FileText, MessageCircle, Settings, Zap, Database, LogOut, ChevronDown, ChevronLeft, HelpCircle } from "lucide-react";
 import Logo from "../components/Logo.jsx";
-import { useBackend, getSettings, resetSettings, SAMPLE_DOCS } from "../lib/api.js";
+import { useBackend, useLibrary, getSettings, resetSettings, SAMPLE_DOCS } from "../lib/api.js";
 
 const TITLES = { "/app": "Overview", "/app/documents": "Documents", "/app/chat": "DocuMind AI", "/app/settings": "Settings" };
 
@@ -20,6 +20,8 @@ export default function AppShell() {
   const s = getSettings();
   const title = TITLES[pathname.replace(/\/$/, "")] || "Overview";
   const connected = status === "connected";
+  const library = useLibrary(connected);
+  const docCount = connected && library.lib ? library.lib.documents.length : SAMPLE_DOCS.length;
 
   return (
     <div className="shell">
@@ -48,7 +50,7 @@ export default function AppShell() {
             <LayoutGrid size={19} /> Overview
           </NavLink>
           <NavLink to="/app/documents">
-            <FileText size={19} /> Documents <span className="badge">{SAMPLE_DOCS.length}</span>
+            <FileText size={19} /> Documents <span className="badge">{docCount}</span>
           </NavLink>
           <NavLink to="/app/chat">
             <MessageCircle size={19} /> DocuMind AI
@@ -125,7 +127,7 @@ export default function AppShell() {
           </div>
         </div>
         <main className="page">
-          <Outlet context={{ status }} />
+          <Outlet context={{ status, library }} />
         </main>
       </div>
     </div>

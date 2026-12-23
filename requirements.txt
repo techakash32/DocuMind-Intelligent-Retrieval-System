@@ -10,6 +10,7 @@ python-dotenv>=1.0
 sentence-transformers>=3.0
 # serving
 fastapi>=0.110
+python-multipart>=0.0.9   # file uploads (POST /upload)
 uvicorn>=0.29
 pydantic>=2.6
 # optional OCR backend (also needs the Tesseract binary installed)

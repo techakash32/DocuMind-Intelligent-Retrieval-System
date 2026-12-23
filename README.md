@@ -60,6 +60,12 @@ npm install
 npm run dev                         # http://localhost:5173  (proxies /api -> :8000)
 ```
 
+**Upload from the UI.** The Documents page has a drag-and-drop upload (PDF, DOCX, Markdown, images; 25 MB each by default). Files are saved to `data/uploads`, the whole folder is re-indexed in the background, and DocuMind AI answers from it as soon as the job finishes. You can remove files from the same page. The API behind it: `POST /upload`, `GET /documents`, `DELETE /documents/{name}`.
+
+- Uploading **replaces** the current index with the uploaded library, including one built earlier with `documind ingest <folder>`; the UI warns when that would happen.
+- Settings (env vars): `DOCUMIND_UPLOAD_DIR` (default `data/uploads`), `DOCUMIND_MAX_UPLOAD_MB` (25), `DOCUMIND_UPLOAD_VISION` (`none` | `ollama` | `tesseract`, default `none`; set `ollama` to describe images inside documents), `DOCUMIND_UPLOAD_CLIP` (default `clip`).
+- If you serve this API on a network, set `API_KEY` so only you can upload.
+
 For a separately hosted frontend, build with `VITE_API_URL=https://your-backend npm run build` and start the backend with `DOCUMIND_CORS_ORIGINS=https://your-frontend`. If the server sets `API_KEY`, enter it under Settings in the UI.
 
 ## 📊 Results (sealed, single held-out test run)
