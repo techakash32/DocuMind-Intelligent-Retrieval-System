@@ -1,6 +1,7 @@
 """Thin Ollama HTTP client (no LangChain needed) plus a no-LLM extractive baseline."""
 from __future__ import annotations
 
+import os
 import re
 
 import httpx
@@ -49,7 +50,8 @@ class OllamaClient:
         options: dict = {"temperature": temperature, "seed": seed}
         if num_ctx:
             options["num_ctx"] = num_ctx
-        payload: dict = {"model": model, "messages": msgs, "stream": False, "options": options}
+        # Keep the model loaded between questions: reloading a 3-7B model from disk is a large share of the wait on a laptop.
+        payload: dict = {"model": model, "messages": msgs, "stream": False, "options": options, "keep_alive": os.environ.get("OLLAMA_KEEP_ALIVE", "30m")}
         if json_mode:
             payload["format"] = "json"
         if think is not None:
@@ -68,6 +70,13 @@ class OllamaClient:
         stats = {"prompt_tokens": body.get("prompt_eval_count", 0), "output_tokens": body.get("eval_count", 0),
                  "total_s": body.get("total_duration", 0) / 1e9}
         return _THINK.sub("", content).strip(), stats
+
+    def preload(self, model: str, keep_alive: str | None = None) -> None:
+        """Load a model into memory now (empty prompt) so the first real question doesn't pay for it. Best effort."""
+        try:
+            httpx.post(f"{self.host}/api/generate", json={"model": model, "keep_alive": keep_alive or os.environ.get("OLLAMA_KEEP_ALIVE", "30m")}, timeout=self.timeout)
+        except httpx.HTTPError:
+            pass
 
     # -- introspection (used by `documind doctor`) ----------------------------
     def list_models(self) -> list[str]:

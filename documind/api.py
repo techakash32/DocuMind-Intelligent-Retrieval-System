@@ -35,6 +35,22 @@ def _dm():
     return DocuMind.load()
 
 
+def _warm() -> None:
+    """After the index changes, reload the pipeline and the answer model in the background so the next question is fast."""
+    _dm.cache_clear()
+
+    def work():
+        try:
+            dm = _dm()
+            dm.llm.preload(dm.llm_model)
+        except Exception:  # noqa: BLE001  (no index yet, or Ollama not running: the first /chat reports it)
+            pass
+
+    import threading
+
+    threading.Thread(target=work, daemon=True).start()
+
+
 def _auth(x_api_key: str | None = Header(default=None)):
     key = get_settings().api_key
     if key and not (x_api_key and secrets.compare_digest(x_api_key, key)):
@@ -102,7 +118,7 @@ async def upload(files: list[UploadFile] = File(...)):
         except ValueError as e:
             tmp.unlink(missing_ok=True)
             rejected.append({"file": f.filename, "reason": str(e)})
-    if saved and not uploads.start_reindex(_dm.cache_clear):
+    if saved and not uploads.start_reindex(_warm):
         raise HTTPException(status_code=409, detail="An index update is already running. Wait for it to finish.")
     if not saved:
         raise HTTPException(status_code=400, detail={"message": "no files accepted", "rejected": rejected})
@@ -120,5 +136,5 @@ def delete_document(name: str):
     if not path.is_file():
         raise HTTPException(status_code=404, detail="no such document")
     path.unlink()
-    uploads.start_reindex(_dm.cache_clear)
+    uploads.start_reindex(_warm)
     return {"deleted": path.name}
