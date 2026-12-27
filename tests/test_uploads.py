@@ -136,3 +136,19 @@ def test_combined_vision_keeps_union_and_flags_partial_results(tmp_path):
 
     with pytest.raises(RuntimeError):
         CombinedVision(Down(), Down()).describe("x.png")
+
+
+def test_smalltalk_compound_greeting():
+    from documind import smalltalk
+    for msg in ("hello how are you", "hi how r u", "hey, how are you?", "hello who are you"):
+        assert smalltalk.reply(msg, True), msg
+    assert smalltalk.reply("hello what are the growth engineer requirements", True) is None
+
+
+def test_unfitted_gate_accepts_strong_dense_match_only():
+    from documind.guardrail import EvidenceGate
+    g = EvidenceGate()
+    base = {"coverage_max3": 0.22, "coverage_top1": 0.2, "clip_top1": 0.0, "agree": 2.0}
+    assert not g.decide({**base, "dense_top1": 0.55}).abstain      # paraphrase, relevant chunk
+    assert g.decide({**base, "dense_top1": 0.15}).abstain          # unrelated
+    assert not g.decide({**base, "coverage_max3": 0.5, "dense_top1": 0.1}).abstain

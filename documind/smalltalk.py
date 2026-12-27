@@ -8,7 +8,7 @@ import re
 
 _GREET = {"hi", "hello", "hey", "yo", "hola", "namaste", "hii", "heya", "sup", "hi there", "hello there", "hey there",
           "good morning", "good afternoon", "good evening", "good night", "gm", "greetings"}
-_HOW = {"how are you", "how are you doing", "how r u", "how do you do", "whats up", "what is up", "how is it going", "hows it going", "how are things"}
+_HOW = {"how are you", "how are you doing", "how r u", "how r you", "how do you do", "whats up", "what is up", "how is it going", "hows it going", "how are things", "how are u", "how u doing", "how you doing", "how are you today", "hows life", "how have you been", "wassup", "whats new"}
 _THANKS = {"thanks", "thank you", "thx", "ty", "thanks a lot", "thank you so much", "many thanks", "cheers", "great thanks", "ok thanks", "okay thanks"}
 _BYE = {"bye", "goodbye", "see you", "see ya", "cya", "good bye", "take care", "bye bye", "later"}
 _WHO = {"who are you", "what are you", "what is your name", "whats your name", "your name", "introduce yourself", "tell me about yourself"}
@@ -27,6 +27,15 @@ def reply(text: str, has_docs: bool) -> str | None:
     t = _norm(text)
     if not t or len(t) > 40:
         return None
+    # compound greeting: "hello how are you", "hi how r u" -> drop the leading greeting and match the rest
+    words = t.split()
+    for n in (2, 1):
+        head = " ".join(words[:n])
+        if len(words) > n and (head in _GREET or re.fullmatch(r"h+i+|he+l+o+|he+y+", head)):
+            rest = " ".join(words[n:])
+            if rest in _HOW or rest in _WHO or rest in _HELP or rest in _THANKS:
+                t = rest
+                break
     tail = (" Ask me anything about your uploaded documents." if has_docs
             else " Upload a document on the Documents page, then ask me anything about it.")
     if t in _GREET or re.fullmatch(r"h+i+|he+l+o+|he+y+", t):

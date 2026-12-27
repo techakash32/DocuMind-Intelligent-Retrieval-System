@@ -23,6 +23,11 @@ from documind.text import norm_text
 
 FEATURES = ["dense_top1", "coverage_top1", "coverage_max3", "clip_top1", "agree"]
 DEFAULT_MIN_COVERAGE = 0.34  # uncalibrated fallback: >= ~1/3 of the query's idf mass must be present
+# Uncalibrated gate, semantic route: paraphrased / reasoning questions ("which quarter had the highest revenue?")
+# share few words with the chunk, so lexical coverage is low even though the right chunk was retrieved.
+# A strong dense cosine (MiniLM-class embedder) also counts as evidence; the LLM's own INSUFFICIENT_EVIDENCE
+# check and the post-hoc number check still catch wrong answers downstream.
+DENSE_PASS = 0.35
 
 
 @dataclass
@@ -53,7 +58,10 @@ class EvidenceGate:
 
     def prob_answerable(self, feats: dict[str, float]) -> float:
         if not self.fitted:
-            return float(feats.get("coverage_max3", 0.0))
+            cov = float(feats.get("coverage_max3", 0.0))
+            dense = float(feats.get("dense_top1", 0.0))
+            sem = DEFAULT_MIN_COVERAGE * dense / DENSE_PASS if dense >= DENSE_PASS else 0.0
+            return max(cov, min(sem, 1.0))
         x = (self._vec(feats) - np.array(self.mean)) / np.array(self.std)
         return float(1 / (1 + np.exp(-(x @ np.array(self.weights) + self.bias))))
 
