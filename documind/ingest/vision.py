@@ -215,11 +215,17 @@ class CachedVision:
 
     def describe(self, path: str) -> VisionResult:
         key = self.name + ":" + hashlib.sha1(Path(path).read_bytes()).hexdigest()
-        if key not in self._cache:
-            self._cache[key] = asdict(self.backend.describe(path))
+        hit = self._cache.get(key)
+        if hit and not hit.get("error") and (hit.get("caption") or hit.get("ocr_text")):
+            return VisionResult(**hit)
+        # Empty or failed results are never trusted or stored: a model that was down or out of memory once must not
+        # leave an image permanently unreadable. (Older caches may contain such entries; they are simply re-run.)
+        res = self.backend.describe(path)
+        if not res.error and (res.caption or res.ocr_text):
+            self._cache[key] = asdict(res)
             self.cache_path.parent.mkdir(parents=True, exist_ok=True)
             self.cache_path.write_text(json.dumps(self._cache), encoding="utf-8")
-        return VisionResult(**self._cache[key])
+        return res
 
 
 def describe_images(docs, backend, progress=None) -> dict[str, VisionResult]:

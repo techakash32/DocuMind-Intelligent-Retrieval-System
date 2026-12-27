@@ -82,3 +82,23 @@ def test_chat_small_talk_and_unreadable_image(tmp_path, monkeypatch):
         time.sleep(0.1)
     assert d["documents"][0]["readable"] is False  # no OCR configured: only the filename was indexed
     assert "Ask me anything" in c.post("/chat", json={"question": "hello"}).json()["answer"]
+
+
+def test_vision_cache_ignores_failed_or_empty_entries(tmp_path):
+    from documind.ingest.vision import CachedVision, VisionResult
+
+    img = tmp_path / "a.png"
+    img.write_bytes(b"x")
+
+    class Flaky:
+        name = "flaky"
+        calls = 0
+
+        def describe(self, path):
+            Flaky.calls += 1
+            return VisionResult() if Flaky.calls == 1 else VisionResult(ocr_text="Growth Engineer requirements")
+
+    cv = CachedVision(Flaky(), tmp_path / "cache.json")
+    assert cv.describe(str(img)).ocr_text == ""  # first attempt came back empty ...
+    assert cv.describe(str(img)).ocr_text == "Growth Engineer requirements"  # ... and was not remembered
+    assert cv.describe(str(img)).ocr_text and Flaky.calls == 2  # the good result is cached

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import { FileText, Loader2, MessageCircle, Trash2, UploadCloud, AlertTriangle, CheckCircle2 } from "lucide-react";
-import { SAMPLE_DOCS, deleteDocument, uploadFiles } from "../lib/api.js";
+import { SAMPLE_DOCS, deleteDocument, reindex, uploadFiles } from "../lib/api.js";
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const fmtSize = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
@@ -54,6 +54,16 @@ export default function Documents() {
     try {
       await deleteDocument(name);
       setMsg({ kind: "ok", text: `Removed ${name}. Re-indexing…` });
+    } catch (e) {
+      setMsg({ kind: "error", text: e.message });
+    }
+    reload();
+  }
+
+  async function rescan() {
+    try {
+      setMsg({ kind: "ok", text: "Re-scanning documents…" });
+      await reindex();
     } catch (e) {
       setMsg({ kind: "error", text: e.message });
     }
@@ -156,10 +166,21 @@ export default function Documents() {
         {unreadable.length > 0 && (
           <div className="notice warn" role="alert">
             <AlertTriangle size={16} />
-            <span>
-              No readable text was found in {unreadable.map((d) => d.name).join(", ")}, so {unreadable.length > 1 ? "they" : "it"} can't answer questions. Scanned files and photos need OCR: start an Ollama
-              vision model (<code>documind doctor</code> shows which) or install Tesseract, restart <code>documind serve</code>, then remove and upload the file again.
-            </span>
+            <div>
+              <div>
+                No readable text was found in {unreadable.map((d) => d.name).join(", ")}, so {unreadable.length > 1 ? "they" : "it"} can't answer questions.
+              </div>
+              <div className="why">
+                {job?.vision === "none" && job?.vision_note
+                  ? `Why: image reading was off. ${job.vision_note}.`
+                  : job?.vision_error
+                    ? `Why: the image reader failed: ${job.vision_error}`
+                    : "Scanned files and photos need OCR: start an Ollama vision model or install Tesseract."}
+              </div>
+              <button type="button" className="btn soft rescan" disabled={busy} onClick={rescan}>
+                Fix the cause, then re-scan now
+              </button>
+            </div>
           </div>
         )}
         {replacing && (

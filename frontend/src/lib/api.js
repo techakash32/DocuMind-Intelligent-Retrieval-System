@@ -147,6 +147,12 @@ export function uploadFiles(files, onProgress) {
   });
 }
 
+export async function reindex() {
+  const s = getSettings();
+  const r = await fetch(`${s.apiUrl}/reindex`, { method: "POST", headers: headers(s) });
+  if (!r.ok) throw new Error(await apiError(r, "Could not start re-indexing."));
+}
+
 export async function deleteDocument(name) {
   const s = getSettings();
   const r = await fetch(`${s.apiUrl}/documents/${encodeURIComponent(name)}`, { method: "DELETE", headers: headers(s) });

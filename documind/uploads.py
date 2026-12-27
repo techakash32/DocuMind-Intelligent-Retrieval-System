@@ -25,7 +25,7 @@ MAX_BYTES = int(os.environ.get("DOCUMIND_MAX_UPLOAD_MB", "25")) * 1024 * 1024
 _INDEX_FILES = ("chunks.jsonl", "docs.json", "text_vecs.npy", "clip_vecs.npy", "meta.json")
 
 _lock = threading.Lock()
-_job: dict = {"state": "idle", "message": "", "started": None, "finished": None, "vision": None}
+_job: dict = {"state": "idle", "message": "", "started": None, "finished": None, "vision": None, "vision_note": "", "vision_error": ""}
 
 
 def upload_dir() -> Path:
@@ -68,26 +68,46 @@ def _chunk_counts() -> dict[str, tuple[int, bool]]:
     return counts
 
 
-def _vision_kind(s) -> str:
-    """DOCUMIND_UPLOAD_VISION = auto (default) | ollama | tesseract | none.
+def _vision_kind(s) -> tuple[str, str]:
+    """DOCUMIND_UPLOAD_VISION = auto (default) | ollama | tesseract | none. Returns (kind, why-nothing-is-available).
     auto: an installed Ollama vision model first, then Tesseract OCR, else none."""
     kind = os.environ.get("DOCUMIND_UPLOAD_VISION", "auto").lower()
     if kind != "auto":
-        return kind
+        return kind, ""
+    why = []
     try:
         from documind.llm import OllamaClient
 
         if s.vision_model in OllamaClient(s.ollama_host).list_models():
-            return "ollama"
-    except Exception:  # noqa: BLE001  (Ollama not running)
-        pass
+            return "ollama", ""
+        why.append(f"Ollama is running but the vision model {s.vision_model} is not installed (run: ollama pull {s.vision_model})")
+    except Exception:  # noqa: BLE001
+        why.append("Ollama is not reachable (start the Ollama app)")
     try:
         import pytesseract
 
         pytesseract.get_tesseract_version()
-        return "tesseract"
-    except Exception:  # noqa: BLE001  (package or binary missing)
-        return "none"
+        return "tesseract", ""
+    except Exception:  # noqa: BLE001
+        why.append("Tesseract OCR is not installed")
+    return "none", "; ".join(why)
+
+
+class _Recording:
+    """Remembers the first image-reading failure so the UI can show the real cause."""
+
+    def __init__(self, inner):
+        self.inner, self.name = inner, inner.name
+
+    def describe(self, path):
+        try:
+            r = self.inner.describe(path)
+        except Exception as e:  # noqa: BLE001
+            _job["vision_error"] = _job["vision_error"] or f"{type(e).__name__}: {str(e)[:240]}"
+            raise
+        if r.error:
+            _job["vision_error"] = _job["vision_error"] or r.error
+        return r
 
 
 def list_documents() -> list[dict]:
@@ -148,12 +168,12 @@ def _run(on_done: Callable[[], None]) -> None:
         old = _meta() or {}
         text_kind = old.get("text_kind", os.environ.get("DOCUMIND_UPLOAD_TEXT", "st"))  # st | hash (hash needs no model download)
         clip_kind = old.get("clip_kind", os.environ.get("DOCUMIND_UPLOAD_CLIP", "clip"))
-        vision_kind = _vision_kind(s)
-        _job["vision"] = vision_kind
+        vision_kind, note = _vision_kind(s)
+        _job.update(vision=vision_kind, vision_note=note, vision_error="")
         idx.mkdir(parents=True, exist_ok=True)
         vb = _vision_backend(vision_kind, s)
         if vision_kind != "none":
-            vb = CachedVision(vb, idx / "vision_cache.json")
+            vb = CachedVision(_Recording(vb), idx / "vision_cache.json")
         shutil.rmtree(idx / "images", ignore_errors=True)
 
         def log(msg: str) -> None:

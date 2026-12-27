@@ -138,3 +138,11 @@ def delete_document(name: str):
     path.unlink()
     uploads.start_reindex(_warm)
     return {"deleted": path.name}
+
+
+@app.post("/reindex", dependencies=[Depends(_auth)], status_code=202)
+def reindex():
+    """Rebuild the index from the uploaded files (e.g. after fixing Ollama/Tesseract) without uploading again."""
+    if uploads.busy() or not uploads.start_reindex(_warm):
+        raise HTTPException(status_code=409, detail="An index update is already running. Wait for it to finish.")
+    return {"started": True}
