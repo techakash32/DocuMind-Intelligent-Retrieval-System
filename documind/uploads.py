@@ -68,13 +68,42 @@ def _chunk_counts() -> dict[str, tuple[int, bool]]:
     return counts
 
 
+def _find_tesseract() -> bool:
+    """True when the Tesseract program is usable. Looks beyond PATH (TESSERACT_CMD, the default Windows install folders),
+    because the Windows installer does not add itself to PATH."""
+    try:
+        import pytesseract
+    except ImportError:
+        return False
+    cands = [
+        os.environ.get("TESSERACT_CMD"),
+        pytesseract.pytesseract.tesseract_cmd,
+        shutil.which("tesseract"),
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+        r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+    ]
+    for c in dict.fromkeys(filter(None, cands)):
+        pytesseract.pytesseract.tesseract_cmd = c
+        try:
+            pytesseract.get_tesseract_version()
+            return True
+        except Exception:  # noqa: BLE001
+            continue
+    return False
+
+
 def _vision_kind(s) -> tuple[str, str]:
     """DOCUMIND_UPLOAD_VISION = auto (default) | ollama | tesseract | none. Returns (kind, why-nothing-is-available).
-    auto: an installed Ollama vision model first, then Tesseract OCR, else none."""
+    auto: an installed Ollama vision model first, then Tesseract OCR, else none. An explicit 'tesseract' whose program
+    is missing falls back to auto instead of silently reading nothing."""
     kind = os.environ.get("DOCUMIND_UPLOAD_VISION", "auto").lower()
-    if kind != "auto":
-        return kind, ""
     why = []
+    if kind == "tesseract":
+        if _find_tesseract():
+            return "tesseract", ""
+        why.append("DOCUMIND_UPLOAD_VISION=tesseract but the Tesseract program is not installed (install it from github.com/UB-Mannheim/tesseract/wiki)")
+    elif kind != "auto":
+        return kind, ""
     try:
         from documind.llm import OllamaClient
 
@@ -83,12 +112,9 @@ def _vision_kind(s) -> tuple[str, str]:
         why.append(f"Ollama is running but the vision model {s.vision_model} is not installed (run: ollama pull {s.vision_model})")
     except Exception:  # noqa: BLE001
         why.append("Ollama is not reachable (start the Ollama app)")
-    try:
-        import pytesseract
-
-        pytesseract.get_tesseract_version()
-        return "tesseract", ""
-    except Exception:  # noqa: BLE001
+    if kind != "tesseract":
+        if _find_tesseract():
+            return "tesseract", ""
         why.append("Tesseract OCR is not installed")
     return "none", "; ".join(why)
 
