@@ -55,6 +55,9 @@ def ingest_path(
         log(f"Describing images with {vision_backend.name} ...")
         vision = describe_images(docs, vision_backend, lambda i, n, p: log(f"  [{i}/{n}] {Path(p).name}"))
     te = make_text_embedder(text_kind, text_model)
+    # CLIP only embeds image chunks; for a text-only library loading its ~600 MB model is wasted time (and is skipped at query time too).
+    if not n_img:
+        clip_kind = "none"
     ce = make_clip_embedder(clip_kind, clip_model)
     meta = {
         "text_kind": text_kind, "text_model": text_model, "clip_kind": clip_kind, "clip_model": clip_model,

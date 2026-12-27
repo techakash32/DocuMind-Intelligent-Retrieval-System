@@ -10,6 +10,7 @@ HashEmbedder / StubClipEmbedder
 from __future__ import annotations
 
 import zlib
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -156,6 +157,7 @@ class StubClipEmbedder:
         return self._h.encode(descs)
 
 
+@lru_cache(maxsize=4)  # models load once per process: re-indexing and chat share them instead of reloading from disk
 def make_text_embedder(kind: str, model: str | None = None):
     if kind == "hash":
         return HashEmbedder()
@@ -164,6 +166,7 @@ def make_text_embedder(kind: str, model: str | None = None):
     raise ValueError(f"unknown text embedder {kind!r} (use 'st' or 'hash')")
 
 
+@lru_cache(maxsize=4)
 def make_clip_embedder(kind: str, model: str | None = None):
     if kind == "none":
         return None

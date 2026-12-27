@@ -159,8 +159,9 @@ def _run(on_done: Callable[[], None]) -> None:
         def log(msg: str) -> None:
             _job["message"] = str(msg)
 
+        t0 = time.time()
         ingest_path(src, idx, "layout", text_kind, s.embedding_model, clip_kind, s.clip_model, vb, log=log)
-        _job.update(state="done", message="Index updated.")
+        _job.update(state="done", message=f"Index updated in {time.time() - t0:.0f}s.")
     except (Exception, SystemExit) as e:  # noqa: BLE001  (ingest_path signals "nothing to index" with SystemExit)
         _job.update(state="error", message=str(e) or e.__class__.__name__)
     finally:
