@@ -183,6 +183,17 @@ export default function Documents() {
             </div>
           </div>
         )}
+        {unreadable.length === 0 && job?.vision_error && !indexing && (
+          <div className="notice warn" role="alert">
+            <AlertTriangle size={16} />
+            <div>
+              <div>Some images were only partly read: {job.vision_error}</div>
+              <button type="button" className="btn soft rescan" disabled={busy} onClick={rescan}>
+                Fix the cause, then re-scan now
+              </button>
+            </div>
+          </div>
+        )}
         {replacing && (
           <div className="notice warn">
             <AlertTriangle size={16} />

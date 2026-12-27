@@ -63,7 +63,7 @@ npm run dev                         # http://localhost:5173  (proxies /api -> :8
 **Upload from the UI.** The Documents page has a drag-and-drop upload (PDF, DOCX, Markdown, images; 25 MB each by default). Files are saved to `data/uploads`, the whole folder is re-indexed in the background, and DocuMind AI answers from it as soon as the job finishes. You can remove files from the same page. The API behind it: `POST /upload`, `GET /documents`, `DELETE /documents/{name}`.
 
 - Uploading **replaces** the current index with the uploaded library, including one built earlier with `documind ingest <folder>`; the UI warns when that would happen.
-- Settings (env vars): `DOCUMIND_UPLOAD_DIR` (default `data/uploads`), `DOCUMIND_MAX_UPLOAD_MB` (25), `DOCUMIND_UPLOAD_VISION` (`auto` | `ollama` | `tesseract` | `none`, default `auto`: an installed Ollama vision model first, then Tesseract OCR, otherwise images and scans yield no text and the UI warns you), `DOCUMIND_UPLOAD_CLIP` (default `clip`).
+- Settings (env vars): `DOCUMIND_UPLOAD_DIR` (default `data/uploads`), `DOCUMIND_MAX_UPLOAD_MB` (25), `DOCUMIND_UPLOAD_VISION` (`auto` | `both` | `ollama` | `tesseract` | `none`; `both` runs the vision model and OCR together for the best accuracy on photos, scans and charts, `TESSERACT_CMD` / `TESSERACT_LANG=eng+hin` configure OCR; default `auto`: an installed Ollama vision model first, then Tesseract OCR, otherwise images and scans yield no text and the UI warns you), `DOCUMIND_UPLOAD_CLIP` (default `clip`).
 - Greetings and small talk ("hi", "thanks", "what can you do") get a friendly reply without retrieval. Real questions are always answered from your documents.
 - If you serve this API on a network, set `API_KEY` so only you can upload.
 

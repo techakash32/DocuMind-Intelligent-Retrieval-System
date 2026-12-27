@@ -135,7 +135,10 @@ class TesseractVision:
 
         t0 = time.perf_counter()
         img = _load_resized(path, 2000)
-        d = pytesseract.image_to_data(img, config="--psm 12", output_type=pytesseract.Output.DICT)
+        import os
+
+        # TESSERACT_LANG e.g. "eng" (default) or "eng+hin" for mixed English/Hindi text; needs those language packs installed.
+        d = pytesseract.image_to_data(img, lang=os.environ.get("TESSERACT_LANG", "eng"), config="--psm 12", output_type=pytesseract.Output.DICT)
         words = [
             (d["top"][i] + d["height"][i] / 2, d["left"][i], d["height"][i], t.strip())
             for i, t in enumerate(d["text"])
@@ -180,6 +183,50 @@ class OllamaVision:
         r.latency_s, r.backend = time.perf_counter() - t0, self.name
         r.tokens = int(st.get("prompt_tokens", 0)) + int(st.get("output_tokens", 0))
         return r
+
+
+class CombinedVision:
+    """Run both a VLM and OCR on every image and keep the union of their text. The VLM understands layout, logos and
+    charts; OCR is exact on printed words. Each catches things the other misses (e.g. OCR drops stylised tool names
+    that the VLM reads, while the VLM can misspell what OCR gets right). Slower than either alone, but the result is
+    cached per image, so the cost is paid once."""
+
+    is_stub = False
+
+    def __init__(self, ocr, vlm):
+        self.ocr, self.vlm = ocr, vlm
+        self.name = f"both({ocr.name}+{vlm.name})"
+
+    @staticmethod
+    def _key(line: str) -> str:
+        import re
+
+        return re.sub(r"[^a-z0-9]+", " ", line.lower()).strip()
+
+    def describe(self, path: str) -> VisionResult:
+        v = o = None
+        err = None
+        try:
+            v = self.vlm.describe(path)
+        except Exception as e:  # noqa: BLE001
+            err = e
+        try:
+            o = self.ocr.describe(path)
+        except Exception as e:  # noqa: BLE001
+            err = err or e
+        if v is None and o is None:
+            raise err  # type: ignore[misc]
+        partial = (v is None) or (o is None)
+        v, o = v or VisionResult(), o or VisionResult()
+        lines = [ln for ln in v.ocr_text.splitlines() if ln.strip()]
+        seen = {self._key(x) for x in lines + v.caption.splitlines()}
+        lines += [ln for ln in o.ocr_text.splitlines() if self._key(ln) and self._key(ln) not in seen]
+        return VisionResult(
+            caption=v.caption, ocr_text="\n".join(lines), latency_s=v.latency_s + o.latency_s, tokens=v.tokens,
+            backend=self.name, parsed=v.parsed,
+            # One half failed: use what we got now, but flag it so the cache does not freeze a half-result.
+            error=f"only one reader worked: {err}" if partial else "",
+        )
 
 
 class RoutedVision:

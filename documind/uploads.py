@@ -98,6 +98,26 @@ def _vision_kind(s) -> tuple[str, str]:
     is missing falls back to auto instead of silently reading nothing."""
     kind = os.environ.get("DOCUMIND_UPLOAD_VISION", "auto").lower()
     why = []
+    if kind == "both":  # highest accuracy: vision model + OCR together; degrade to whichever one is available
+        have_vlm = False
+        try:
+            from documind.llm import OllamaClient
+
+            have_vlm = s.vision_model in OllamaClient(s.ollama_host).list_models()
+            if not have_vlm:
+                why.append(f"the vision model {s.vision_model} is not installed (run: ollama pull {s.vision_model})")
+        except Exception:  # noqa: BLE001
+            why.append("Ollama is not reachable (start the Ollama app)")
+        have_ocr = _find_tesseract()
+        if not have_ocr:
+            why.append("Tesseract is not installed")
+        if have_vlm and have_ocr:
+            return "both", ""
+        if have_vlm:
+            return "ollama", "; ".join(why)
+        if have_ocr:
+            return "tesseract", "; ".join(why)
+        return "none", "; ".join(why)
     if kind == "tesseract":
         if _find_tesseract():
             return "tesseract", ""
@@ -197,7 +217,13 @@ def _run(on_done: Callable[[], None]) -> None:
         vision_kind, note = _vision_kind(s)
         _job.update(vision=vision_kind, vision_note=note, vision_error="")
         idx.mkdir(parents=True, exist_ok=True)
-        vb = _vision_backend(vision_kind, s)
+        if vision_kind == "both":
+            from documind.ingest.vision import CombinedVision, OllamaVision, TesseractVision
+            from documind.llm import OllamaClient
+
+            vb = CombinedVision(TesseractVision(), OllamaVision(OllamaClient(s.ollama_host), s.vision_model))
+        else:
+            vb = _vision_backend(vision_kind, s)
         if vision_kind != "none":
             vb = CachedVision(_Recording(vb), idx / "vision_cache.json")
         shutil.rmtree(idx / "images", ignore_errors=True)

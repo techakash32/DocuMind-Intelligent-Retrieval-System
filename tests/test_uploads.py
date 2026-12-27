@@ -102,3 +102,37 @@ def test_vision_cache_ignores_failed_or_empty_entries(tmp_path):
     assert cv.describe(str(img)).ocr_text == ""  # first attempt came back empty ...
     assert cv.describe(str(img)).ocr_text == "Growth Engineer requirements"  # ... and was not remembered
     assert cv.describe(str(img)).ocr_text and Flaky.calls == 2  # the good result is cached
+
+
+def test_combined_vision_keeps_union_and_flags_partial_results(tmp_path):
+    from documind.ingest.vision import CombinedVision, VisionResult
+
+    class Vlm:
+        name = "vlm"
+
+        def describe(self, path):
+            return VisionResult(caption="A job post", ocr_text="AI Growth Engineer\nn8n, Make, Zapier")
+
+    class Ocr:
+        name = "ocr"
+
+        def describe(self, path):
+            return VisionResult(ocr_text="Al Growth Engineer\nSQL, REST APIs\nn8n  make  zapier")
+
+    class Down:
+        name = "down"
+
+        def describe(self, path):
+            raise RuntimeError("model unavailable")
+
+    both = CombinedVision(Ocr(), Vlm()).describe("x.png")
+    assert "n8n, Make, Zapier" in both.ocr_text and "SQL, REST APIs" in both.ocr_text and both.error == ""
+    assert both.ocr_text.count("zapier") + both.ocr_text.count("Zapier") == 1  # duplicate line not repeated
+
+    partial = CombinedVision(Ocr(), Down()).describe("x.png")
+    assert "SQL, REST APIs" in partial.ocr_text and "only one reader worked" in partial.error  # not cached as final
+
+    import pytest
+
+    with pytest.raises(RuntimeError):
+        CombinedVision(Down(), Down()).describe("x.png")
