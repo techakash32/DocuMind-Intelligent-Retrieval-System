@@ -43,6 +43,7 @@ def ingest_path(
     size: int = 800,
     overlap: int = 120,
     log=print,
+    embed_cache: Path | None = None,
 ) -> HybridIndex:
     index_dir = Path(index_dir)
     docs = parse_corpus(path, image_dir=index_dir / "images")
@@ -55,6 +56,10 @@ def ingest_path(
         log(f"Describing images with {vision_backend.name} ...")
         vision = describe_images(docs, vision_backend, lambda i, n, p: log(f"  [{i}/{n}] {Path(p).name}"))
     te = make_text_embedder(text_kind, text_model)
+    if embed_cache is not None:
+        from documind.embedding import CachedEmbedder
+
+        te = CachedEmbedder(te, embed_cache)  # re-index only embeds chunks it has not seen before
     # CLIP only embeds image chunks; for a text-only library loading its ~600 MB model is wasted time (and is skipped at query time too).
     if not n_img:
         clip_kind = "none"
@@ -66,6 +71,8 @@ def ingest_path(
     log(f"Chunking ({strategy}), embedding, indexing ...")
     index = build_index(docs, strategy, te, ce, vision, size, overlap, meta)
     index.save(index_dir)
+    if embed_cache is not None:
+        te.save()
     log(f"Indexed {len(index.chunks)} chunk(s) ({index.meta['n_images']} image) -> {index_dir}")
     return index
 

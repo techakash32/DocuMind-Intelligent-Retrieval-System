@@ -177,3 +177,50 @@ def make_clip_embedder(kind: str, model: str | None = None):
     if kind == "openclip":
         return OpenClipEmbedder()
     raise ValueError(f"unknown clip embedder {kind!r} (use 'clip', 'openclip', 'stub' or 'none')")
+
+
+class CachedEmbedder:
+    """Wraps a text embedder with an on-disk cache keyed by chunk text, so re-indexing after an upload only embeds NEW chunks.
+    Query encoding is passed straight through. The cache is tied to the embedder name: a different model starts a fresh cache."""
+
+    def __init__(self, inner, path):
+        import hashlib
+
+        self._inner, self._path, self._hash = inner, Path(path), hashlib.sha1
+        self._store: dict[str, np.ndarray] = {}
+        self._dirty = False
+        try:
+            if self._path.exists():
+                z = np.load(self._path, allow_pickle=False)
+                if str(z["name"]) == str(getattr(inner, "name", "")):
+                    self._store = dict(zip([str(k) for k in z["keys"]], z["vecs"]))
+        except Exception:  # noqa: BLE001  (corrupt cache: just rebuild it)
+            self._store = {}
+
+    def __getattr__(self, item):
+        return getattr(self._inner, item)
+
+    def encode_query(self, texts, batch_size: int = 32):
+        return self._inner.encode_query(texts, batch_size)
+
+    def encode(self, texts, batch_size: int = 32):
+        texts = list(texts)
+        keys = [self._hash(t.encode("utf-8", "ignore")).hexdigest() for t in texts]
+        missing = [i for i, k in enumerate(keys) if k not in self._store]
+        if missing:
+            new = self._inner.encode([texts[i] for i in missing], batch_size)
+            for i, v in zip(missing, new):
+                self._store[keys[i]] = np.asarray(v, dtype=np.float32)
+            self._dirty = True
+        if not texts:
+            return self._inner.encode([], batch_size)
+        return np.stack([self._store[k] for k in keys]).astype(np.float32)
+
+    def save(self):
+        if not self._dirty or not self._store:
+            return
+        keys = list(self._store)
+        tmp = self._path.with_name(self._path.name + ".tmp.npz")
+        np.savez(tmp, name=np.array(str(getattr(self._inner, "name", ""))), keys=np.array(keys), vecs=np.stack([self._store[k] for k in keys]))
+        tmp.replace(self._path)
+        self._dirty = False

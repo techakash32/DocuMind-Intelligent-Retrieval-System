@@ -152,3 +152,22 @@ def test_unfitted_gate_accepts_strong_dense_match_only():
     assert not g.decide({**base, "dense_top1": 0.55}).abstain      # paraphrase, relevant chunk
     assert g.decide({**base, "dense_top1": 0.15}).abstain          # unrelated
     assert not g.decide({**base, "coverage_max3": 0.5, "dense_top1": 0.1}).abstain
+
+
+def test_cached_embedder_only_embeds_new_text(tmp_path):
+    from documind.embedding import CachedEmbedder, HashEmbedder
+
+    calls = []
+
+    class Spy(HashEmbedder):
+        def encode(self, texts, batch_size=64):
+            calls.append(len(list(texts)))
+            return super().encode(texts, batch_size)
+
+    c = CachedEmbedder(Spy(), tmp_path / "c.npz")
+    a = c.encode(["alpha", "beta"])
+    c.save()
+    c2 = CachedEmbedder(Spy(), tmp_path / "c.npz")
+    b = c2.encode(["beta", "gamma", "alpha"])
+    assert calls == [2, 1]
+    assert (a[0] == b[2]).all() and b.shape[0] == 3

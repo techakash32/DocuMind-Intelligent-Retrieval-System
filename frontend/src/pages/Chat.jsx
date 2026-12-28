@@ -2,44 +2,42 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useOutletContext } from "react-router-dom";
 import { Send, Loader2 } from "lucide-react";
 import Answer from "../components/Answer.jsx";
-import { ask, demoAnswer } from "../lib/api.js";
+import { useChat, sendQuestion, clearChat } from "../lib/chatStore.js";
 
 const SUGGESTIONS = ["What are the key findings?", "Summarise the security policy", "Which documents mention revenue?"];
 
 export default function Chat() {
   const { status } = useOutletContext();
   const location = useLocation();
-  const [messages, setMessages] = useState([]);
+  const { messages, busy } = useChat();
   const [q, setQ] = useState("");
-  const [busy, setBusy] = useState(false);
   const endRef = useRef(null);
+  const inputRef = useRef(null);
   const sentInitial = useRef(false);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, busy]);
 
-  async function send(text) {
+  function send(text) {
     const question = text.trim();
     if (!question || busy) return;
     setQ("");
-    setMessages((m) => [...m, { role: "user", text: question }]);
-    setBusy(true);
-    try {
-      const data = status === "connected" ? await ask(question) : demoAnswer(question);
-      setMessages((m) => [...m, { role: "ai", data }]);
-    } catch (err) {
-      setMessages((m) => [...m, { role: "error", text: err.message }]);
-    } finally {
-      setBusy(false);
-    }
+    sendQuestion(question, status === "connected");
+    inputRef.current?.focus();
   }
+
+  // keep the cursor in the box: on open, and again when an answer arrives
+  useEffect(() => {
+    if (!busy) inputRef.current?.focus();
+  }, [busy]);
 
   // A question typed on the Overview page arrives via router state.
   useEffect(() => {
     const initial = location.state?.q;
     if (initial && status !== "checking" && !sentInitial.current) {
       sentInitial.current = true;
+      window.history.replaceState({}, "");
       send(initial);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -53,6 +51,11 @@ export default function Chat() {
           <h1 className="h1">What can I help you find?</h1>
         </div>
         <div className="mono-label tiny status-line">
+          {messages.length > 0 && !busy && (
+            <button type="button" className="btn-chip chip" onClick={clearChat} style={{ marginRight: 12 }}>
+              New chat
+            </button>
+          )}
           <b className={`dot ${status === "connected" ? "green" : "amber"}`} /> {status === "connected" ? "AI online" : "Demo mode"}
         </div>
       </div>
@@ -99,7 +102,7 @@ export default function Chat() {
             send(q);
           }}
         >
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask DocuMind AI about your documents…" aria-label="Ask a question" disabled={busy} />
+          <input ref={inputRef} autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask DocuMind AI about your documents…" aria-label="Ask a question" />
           <button type="submit" disabled={busy || !q.trim()} aria-label="Send">
             <Send size={18} />
           </button>
