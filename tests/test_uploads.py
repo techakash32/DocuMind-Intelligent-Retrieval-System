@@ -171,3 +171,38 @@ def test_cached_embedder_only_embeds_new_text(tmp_path):
     b = c2.encode(["beta", "gamma", "alpha"])
     assert calls == [2, 1]
     assert (a[0] == b[2]).all() and b.shape[0] == 3
+
+
+def test_citation_only_answer_is_retried_then_abstains(tmp_path):
+    from documind.embedding import HashEmbedder
+    from documind.guardrail import EvidenceGate
+    from documind.index import HybridIndex  # noqa: F401
+    from documind.ingest.pipeline import ingest_path
+    from documind.pipeline import DocuMind
+    from documind.retrieval.retriever import Retriever, RetrieverConfig
+
+    src = tmp_path / "docs"
+    src.mkdir()
+    (src / "a.md").write_text("# Pricing\n\nThe Support plan costs 40 dollars per month.\n")
+    import documind.ingest.pipeline as ip
+
+    ix = ip.ingest_path(src, tmp_path / "ix", "layout", "hash", None, "none", None, None, log=lambda *_: None)
+
+    class FakeLLM:
+        def __init__(self, replies):
+            self.replies, self.calls = list(replies), 0
+
+        def chat_full(self, model, msgs, images=None, num_ctx=None):
+            self.calls += 1
+            return self.replies.pop(0), {}
+
+    from documind.ingest.pipeline import embedders_from_meta
+
+    te, ce = embedders_from_meta(ix.meta)
+    retr = Retriever(ix, te, ce)
+    llm = FakeLLM(["[1]", "The Support plan costs 40 dollars per month [1]."])
+    a, _ = DocuMind(ix, retr, llm=llm, gate=EvidenceGate.permissive()).ask("What does the Support plan cost?")
+    assert llm.calls == 2 and not a.abstained and "40" in a.answer
+    llm2 = FakeLLM(["[1]", "[1]"])
+    a2, _ = DocuMind(ix, retr, llm=llm2, gate=EvidenceGate.permissive()).ask("What does the Support plan cost?")
+    assert a2.abstained and a2.abstain_reason == "model:empty_or_insufficient"

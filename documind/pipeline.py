@@ -1,6 +1,8 @@
 """End-to-end question answering: retrieve -> gate -> generate -> cite -> verify."""
 from __future__ import annotations
 
+import re
+
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -103,6 +105,19 @@ class DocuMind:
             ans.answer = "I couldn't find enough evidence in the indexed documents to answer that."
             ans.abstained, ans.abstain_reason = True, "model:insufficient_evidence"
             return ans, res
+
+        if len(re.sub(r"\[\d+\]|[\s.,;:!?-]", "", raw)) < 3 and self.extractive is None:
+            # the model returned only a citation: ask once more for a real sentence
+            msgs = build_messages(question, ctx) + [
+                {"role": "assistant", "content": raw},
+                {"role": "user", "content": "Answer the question in a full sentence using the numbers in the context, with a citation like [1]. If the context does not state it, reply INSUFFICIENT_EVIDENCE."},
+            ]
+            raw, _ = self.llm.chat_full(self.llm_model, msgs, num_ctx=self.num_ctx)
+            ans.timings["generate_s"] = round(time.perf_counter() - t1, 3)
+            if raw.strip().upper().startswith(ABSTAIN_TOKEN) or len(re.sub(r"\[\d+\]|[\s.,;:!?-]", "", raw)) < 3:
+                ans.answer = "I couldn't find enough evidence in the indexed documents to answer that."
+                ans.abstained, ans.abstain_reason = True, "model:empty_or_insufficient"
+                return ans, res
 
         chk = post_check(raw, ctx)
         if chk["dangling_citations"]:

@@ -13,7 +13,8 @@ Rules:
 2. If the context does not contain the answer, reply with exactly {ABSTAIN_TOKEN} and nothing else. Do not guess and do not use outside knowledge.
 3. If the question could refer to several different things in the context (for example two products sharing a model code), give the answer for each one, or ask which one is meant.
 4. If documents conflict, prefer the one that states it is the latest version or supersedes the other.
-5. Be concise. Show the numbers you used if you had to add or compare them.
+5. Be concise, but always answer in a full sentence, never with only a citation.
+6. For charts, tables and comparisons (highest, lowest, largest, smallest, share, trend, drop, growth): first copy every relevant label with its value exactly as written in the context, then compare the numbers one by one, and only then state the answer. "Highest" means the largest number, "lowest" the smallest. Never pair a value with a label unless they appear together in the context.
 
 Context:
 {{context}}
