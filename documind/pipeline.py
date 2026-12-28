@@ -7,6 +7,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from documind import facts
 from documind.config import Settings, get_settings
 from documind.generation import ABSTAIN_TOKEN, build_messages, resolve_citations
 from documind.guardrail import EvidenceGate, post_check
@@ -87,6 +88,13 @@ class DocuMind:
         if not ctx or gd.abstain:
             ans.answer = "I couldn't find enough evidence in the indexed documents to answer that."
             ans.abstained, ans.abstain_reason = True, "gate:" + (gd.reason or "no results")
+            return ans, res
+
+        det = facts.answer(question, ctx) if self.extractive is None else None
+        if det is not None:  # clean chart/table pairs: answer by code, no model call
+            ans.answer, ans.citations = det[0], resolve_citations(det[0], ctx)
+            ans.timings["generate_s"] = round(time.perf_counter() - t1, 3)
+            ans.timings["deterministic"] = 1
             return ans, res
 
         if self.extractive is not None:

@@ -1,6 +1,7 @@
 """Prompting, context formatting and citation resolution."""
 from __future__ import annotations
 
+from documind.facts import pairs_for_prompt
 from documind.guardrail import parse_citations
 from documind.schema import Chunk
 
@@ -25,7 +26,10 @@ def format_context(chunks: list[Chunk]) -> str:
     blocks = []
     for i, c in enumerate(chunks, 1):
         if c.modality == "image":
-            blocks.append(f"[{i}] IMAGE ({c.image_id})\n{c.body or c.text}")
+            body = c.body or c.text
+            facts = pairs_for_prompt(body)
+            extra = f"\nExtracted values (label = value): {facts}" if facts else ""
+            blocks.append(f"[{i}] IMAGE ({c.image_id})\n{body}{extra}")
         else:
             where = c.doc_id + (f", page {c.page}" if c.page else "") + (f", section: {c.section}" if c.section else "")
             blocks.append(f"[{i}] ({where})\n{c.body}")
